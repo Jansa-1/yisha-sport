@@ -1,0 +1,265 @@
+<navigation-bar title="健身" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- Login Gate -->
+<view class="login-gate" wx:if="{{!isLoggedIn}}">
+  <text class="login-icon">🔒</text>
+  <text class="login-text">请先登录</text>
+  <text class="login-desc" style="font-size:24rpx;color:var(--text-hint);">前往「我的」页面完成登录后即可使用</text>
+  <view class="login-btn-inline" bindtap="onGoToProfile">前往登录</view>
+</view>
+
+<block wx:else>
+<!-- Tab Bar -->
+<view class="tab-bar">
+  <view class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}"
+    wx:for="{{tabs}}" wx:key="key"
+    data-tab="{{item.key}}" bindtap="onTabTap">
+    <text>{{item.label}}</text>
+    <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
+  </view>
+</view>
+
+<!-- ===== Tab 1: Today's Training ===== -->
+<scroll-view class="scrollarea" scroll-y type="list" wx:if="{{activeTab === 'today'}}">
+
+  <!-- Today's completed training records -->
+  <view class="records-list" wx:if="{{trainingState === 'idle' && todayRecords.length > 0}}">
+    <view class="today-done-card" wx:for="{{todayRecords}}" wx:key="id"
+      data-date="{{item.date}}" bindtap="onTapTodaySummary">
+      <view class="today-done-icon">✅</view>
+      <view class="today-done-info">
+        <text class="today-done-title">{{item.planName}}</text>
+        <text class="today-done-desc">⏱️ {{item.durationMinutes}}分钟 · {{item.exercises.length}}个动作</text>
+      </view>
+      <text class="record-delete-btn" data-id="{{item.id}}" data-plan-name="{{item.planName}}"
+        catch:tap="onDeleteRecord">🗑️</text>
+    </view>
+  </view>
+
+  <!-- State idle + no records → empty state -->
+  <view class="empty-state" wx:if="{{trainingState === 'idle' && todayRecords.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-title">今日暂无训练计划</text>
+    <text class="empty-desc">从计划库中选择或创建新计划</text>
+    <view class="empty-actions">
+      <view class="empty-btn" bindtap="onTabTap" data-tab="plans">去计划库</view>
+    </view>
+  </view>
+
+  <!-- State idle + has records → start new training button -->
+  <view class="start-new-bar" wx:if="{{trainingState === 'idle' && todayRecords.length > 0}}">
+    <view class="start-new-btn" bindtap="onTabTap" data-tab="plans">+ 开始新训练</view>
+  </view>
+
+  <!-- State ready: plan preview -->
+  <block wx:if="{{trainingState === 'ready'}}">
+    <view class="hero-card">
+      <view class="hero-icon-wrap">
+        <image wx:if="{{todayPlan.iconImage}}" class="hero-icon-img" src="{{todayPlan.iconImage}}" mode="aspectFill" />
+        <text wx:else class="hero-icon">{{todayPlan.icon}}</text>
+      </view>
+      <text class="hero-name">{{todayPlan.name}}</text>
+      <view class="hero-meta">
+        <text>⏱️ {{todayPlan.durationMinutes}}分钟</text>
+        <text>📋 {{totalCount}}个动作</text>
+      </view>
+      <view class="change-plan-btn" bindtap="onChangePlan">更换计划</view>
+    </view>
+    <view class="start-btn-wrap">
+      <view class="start-btn" bindtap="onStartTraining">开始训练</view>
+    </view>
+    <view class="section-title">训练动作预览</view>
+    <view class="exercise-list">
+      <view class="ex-row" wx:for="{{completions}}" wx:key="exerciseId">
+        <text class="ex-icon">{{item.icon}}</text>
+        <view class="ex-info">
+          <text class="ex-name">{{item.exerciseName}}</text>
+          <text class="ex-target">{{item.targetSets}}组 × {{item.targetReps}}次<text wx:if="{{item.targetWeight && item.targetWeight > 0}}"> · {{item.targetWeight}}kg</text></text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- State active: training in progress -->
+  <block wx:if="{{trainingState === 'active'}}">
+    <view class="timer-card">
+      <text class="timer-label">训练中</text>
+      <text class="timer-display">{{timerDisplay}}</text>
+      <text class="timer-plan">{{todayPlan.name}}</text>
+      <view class="pulse-dot"></view>
+    </view>
+    <view class="section-title-with-progress">
+      <text>训练动作</text>
+      <text class="progress-hint">已完成 {{completedCount}}/{{totalCount}}</text>
+    </view>
+    <view class="exercise-list">
+      <view class="ex-row {{item.completed ? 'ex-done' : ''}} {{editWeightIndex === index ? 'ex-editing' : ''}}"
+        wx:for="{{completions}}" wx:key="exerciseId">
+        <view class="ex-left"
+          data-index="{{index}}" bindtap="onToggleExercise">
+          <view class="ex-check {{item.completed ? 'check-done' : ''}}">
+            <text wx:if="{{item.completed}}">✓</text>
+          </view>
+          <text class="ex-icon">{{item.icon}}</text>
+        </view>
+        <view class="ex-info">
+          <text class="ex-name {{item.completed ? 'ex-name-done' : ''}}">{{item.exerciseName}}</text>
+          <!-- Normal display -->
+          <view class="ex-params-row" wx:if="{{editWeightIndex !== index && editNotesIndex !== index}}">
+            <text class="ex-target">{{item.targetSets}}组 × {{item.targetReps}}次</text>
+            <text class="ex-weight" wx:if="{{(item.actualWeight || item.targetWeight) > 0}}"
+              data-index="{{index}}" catch:tap="onWeightTap">🏋️ {{item.actualWeight || item.targetWeight}}kg</text>
+            <text class="ex-weight-add" wx:else
+              data-index="{{index}}" catch:tap="onWeightTap">+ 重量</text>
+          </view>
+          <!-- Weight edit mode -->
+          <view class="ex-weight-edit" wx:elif="{{editWeightIndex === index}}">
+            <input class="weight-input" type="digit" value="{{editWeightValue}}"
+              bindinput="onWeightInput" focus="{{true}}" adjust-position="{{false}}" />
+            <text class="weight-unit">kg</text>
+            <text class="weight-confirm" bindtap="onWeightConfirm">✓</text>
+            <text class="weight-cancel" bindtap="onWeightCancel">✕</text>
+          </view>
+          <!-- Notes display & edit -->
+          <view class="ex-notes-row" wx:if="{{editNotesIndex !== index}}">
+            <text class="ex-notes" wx:if="{{item.notes}}"
+              data-index="{{index}}" catch:tap="onNotesTap">📝 {{item.notes}}</text>
+            <text class="ex-notes-add" wx:else
+              data-index="{{index}}" catch:tap="onNotesTap">+ 备注</text>
+          </view>
+          <view class="ex-notes-edit" wx:else>
+            <input class="notes-input" type="text" value="{{editNotesValue}}"
+              bindinput="onNotesInput" focus="{{true}}" placeholder="记录感受..."
+              adjust-position="{{false}}" />
+            <text class="weight-confirm" bindtap="onNotesConfirm">✓</text>
+            <text class="weight-cancel" bindtap="onNotesCancel">✕</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="end-btn-wrap">
+      <view class="end-btn" bindtap="onEndTrainingEarly">结束训练</view>
+      <view class="exit-btn" bindtap="onExitTraining">退出训练</view>
+    </view>
+  </block>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+<!-- ===== Tab 2: Plan Library ===== -->
+<scroll-view class="scrollarea" scroll-y type="list" wx:if="{{activeTab === 'plans'}}">
+  <view class="plans-actions">
+    <view class="plan-action-btn action-create" bindtap="onGoCreatePlan">
+      <text>✏️ 自填计划</text>
+    </view>
+    <view class="plan-action-btn action-recommend" bindtap="onGoRecommend">
+      <text>🤖 系统推荐</text>
+    </view>
+  </view>
+
+  <view class="section-title-row">
+    <text class="section-title">全部计划</text>
+    <view class="sort-toggle" wx:if="{{allPlans.length > 0}}" bindtap="onToggleSortMode">
+      <text>{{sortingMode ? '完成' : '更换顺序'}}</text>
+    </view>
+  </view>
+
+  <!-- Empty state -->
+  <view class="plans-empty" wx:if="{{allPlans.length === 0}}">
+    <text class="plans-empty-icon">📭</text>
+    <text class="plans-empty-text">还没有训练计划</text>
+    <text class="plans-empty-hint">去「系统推荐」挑选或使用「自填计划」创建吧！</text>
+  </view>
+
+  <!-- Normal mode plan cards -->
+  <view class="plan-list" wx:if="{{allPlans.length > 0 && !sortingMode}}">
+    <view class="plan-card" wx:for="{{allPlans}}" wx:key="id"
+      data-id="{{item.id}}" bindtap="onPreviewPlan">
+      <view class="plan-left">
+        <view class="plan-icon-wrap">
+          <image wx:if="{{item.iconImage}}" class="plan-icon-img" src="{{item.iconImage}}" mode="aspectFill" />
+          <text wx:else class="plan-icon">{{item.icon}}</text>
+        </view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <view class="plan-tags">
+            <view class="tag tag-blue">{{categoryMap[item.category] || item.category}}</view>
+            <view class="tag tag-orange">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</view>
+          </view>
+          <view class="plan-meta">
+            <text class="meta-text">📋 {{item.exercises.length}}个动作</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Sort mode plan cards (drag handle, no tap) -->
+  <view class="plan-list" wx:if="{{allPlans.length > 0 && sortingMode}}"
+    catch:touchmove="onDragMove" catch:touchend="onDragEnd">
+    <view class="plan-card {{dragState.active && dragState.index === index ? 'plan-card-dragging' : ''}}"
+      wx:for="{{allPlans}}" wx:key="id">
+      <view class="drag-handle"
+        bindtouchstart="onDragStart" data-index="{{index}}">
+        <text>☰</text>
+      </view>
+      <view class="plan-left">
+        <view class="plan-icon-wrap">
+          <image wx:if="{{item.iconImage}}" class="plan-icon-img" src="{{item.iconImage}}" mode="aspectFill" />
+          <text wx:else class="plan-icon">{{item.icon}}</text>
+        </view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <view class="plan-tags">
+            <view class="tag tag-blue">{{categoryMap[item.category] || item.category}}</view>
+            <view class="tag tag-orange">{{item.difficulty === 'beginner' ? '入门' : item.difficulty === 'intermediate' ? '进阶' : '高级'}}</view>
+          </view>
+          <view class="plan-meta">
+            <text class="meta-text">📋 {{item.exercises.length}}个动作</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+<!-- ===== Tab 3: Training History ===== -->
+<scroll-view class="scrollarea" scroll-y type="list" wx:if="{{activeTab === 'history'}}">
+  <view class="month-switcher">
+    <view class="month-arrow" bindtap="onPrevMonth">‹</view>
+    <text class="month-title">{{currentYear}}年 {{currentMonth}}月</text>
+    <view class="month-arrow" bindtap="onNextMonth">›</view>
+  </view>
+
+  <view class="weekday-row">
+    <text class="weekday" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <view class="calendar-grid">
+    <view class="cal-day {{item.isOtherMonth ? 'cal-other' : ''}} {{item.isToday ? 'cal-today' : ''}} {{item.recordCount > 0 ? 'cal-has-record' : ''}}"
+      wx:for="{{calendarDays}}" wx:key="dateStr"
+      data-date="{{item.dateStr}}" bindtap="onDayTap">
+      <text class="cal-day-num">{{item.day}}</text>
+      <block wx:for="{{item.planLabels}}" wx:key="name" wx:for-item="label" wx:if="{{!item.isOtherMonth}}">
+        <text class="cal-day-label" style="color: {{label.color}};">{{label.name}}</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- Training Summary Entry -->
+  <view class="summary-entry" bindtap="onGoTrainingSummary">
+    <view class="summary-entry-left">
+      <text class="summary-entry-icon">📊</text>
+      <view class="summary-entry-info">
+        <text class="summary-entry-title">训练总结</text>
+        <text class="summary-entry-desc">查看周/月训练数据统计</text>
+      </view>
+    </view>
+    <text class="summary-entry-arrow">›</text>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+</block>

@@ -1,0 +1,53 @@
+.nutrient-bar-wrap {
+  width: 100%;
+}
+
+.bar-track {
+  display: flex;
+  height: 16rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  background: var(--border-color);
+}
+
+.bar-segment {
+  height: 100%;
+  transition: none;
+}
+
+.bar-protein {
+  background: var(--orange);
+}
+
+.bar-carbs {
+  background: var(--blue);
+}
+
+.bar-fat {
+  background: var(--yellow);
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.dot-protein { background: var(--orange); }
+.dot-carbs { background: var(--blue); }
+.dot-fat { background: var(--yellow); }

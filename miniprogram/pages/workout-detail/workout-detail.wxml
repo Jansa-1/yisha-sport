@@ -1,0 +1,106 @@
+<navigation-bar title="{{plan.name || '训练详情'}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y wx:if="{{plan}}">
+  <!-- Hero Card -->
+  <view class="hero-card">
+    <view class="hero-icon-wrap">
+      <image wx:if="{{plan.iconImage}}" class="hero-icon-img" src="{{plan.iconImage}}" mode="aspectFill" />
+      <text wx:else class="hero-icon">{{plan.icon}}</text>
+    </view>
+    <text class="hero-name">{{plan.name}}</text>
+    <view class="hero-tags">
+      <view class="tag tag-blue">{{catLabels[plan.category]}}</view>
+      <view class="tag" wx:if="{{plan.difficulty === 'beginner'}}" style="background: #fef5eb; color: #FA9D3B;">入门</view>
+      <view class="tag" wx:elif="{{plan.difficulty === 'intermediate'}}" style="background: #fef5eb; color: #FA9D3B;">进阶</view>
+      <view class="tag" wx:else style="background: #fdeeee; color: #EE5A5A;">高级</view>
+    </view>
+    <view class="hero-meta">
+      <view class="hero-meta-item">
+        <text class="meta-icon">📋</text>
+        <text class="meta-label">{{plan.exercises.length}} 个动作</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Exercise list (checkable when selectable) -->
+  <view class="section-title">{{isSelectable ? '选择训练动作' : '训练内容'}}（{{isSelectable ? selectedCount : plan.exercises.length}}个动作）</view>
+  <view class="exercise-list">
+    <view class="exercise-row {{isSelectable ? 'checkable' : ''}} {{isSelectable && !checkedIds[item.id] ? 'unchecked' : ''}}"
+      wx:for="{{plan.exercises}}" wx:key="id">
+      <!-- Checkbox (only in selectable mode) -->
+      <view class="ex-check {{checkedIds[item.id] ? 'check-done' : ''}}" wx:if="{{isSelectable}}"
+        data-id="{{item.id}}" bindtap="onToggleCheck">
+        <text wx:if="{{checkedIds[item.id]}}">✓</text>
+      </view>
+      <view class="ex-seq" wx:else>{{index + 1}}</view>
+      <view class="ex-info">
+        <text class="ex-name">{{item.name}}</text>
+        <text class="ex-desc">{{item.description}}</text>
+      </view>
+      <view class="ex-params">
+        <text wx:if="{{item.sets && item.reps}}">{{item.sets}}×{{item.reps}}<text wx:if="{{item.weight}}"> · {{item.weight}}kg</text></text>
+        <text wx:elif="{{item.durationSeconds}}">{{item.durationSeconds}}秒</text>
+      </view>
+    </view>
+
+    <!-- Custom exercises (selectable mode) -->
+    <block wx:if="{{isSelectable}}">
+      <view class="exercise-row checkable" wx:for="{{customExercises}}" wx:key="id" wx:for-item="ce">
+        <view class="ex-check check-done">
+          <text>✓</text>
+        </view>
+        <view class="ex-info">
+          <text class="ex-name">{{ce.name}}</text>
+          <text class="ex-desc">自定义动作</text>
+        </view>
+        <view class="ex-params">{{ce.sets}}×{{ce.reps}}<text wx:if="{{ce.weight}}"> · {{ce.weight}}kg</text></view>
+        <text class="ex-remove" data-id="{{ce.id}}" bindtap="onRemoveCustom">✕</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- Add exercise bar (selectable mode) -->
+  <block wx:if="{{isSelectable}}">
+    <view class="add-ex-bar">
+      <view class="add-ex-btn" bindtap="onShowAddForm">
+        <text>➕ 添加动作</text>
+      </view>
+    </view>
+  </block>
+
+  <view style="height: 20rpx;"></view>
+</scroll-view>
+
+<!-- Empty state -->
+<view wx:if="{{!plan}}" class="empty-page">
+  <text>加载中...</text>
+</view>
+
+<!-- Bottom fixed area (form + delete + buttons, stays above keyboard) -->
+<view class="bottom-area" wx:if="{{plan}}">
+  <!-- Add exercise form -->
+  <view class="add-ex-form-fixed" wx:if="{{isSelectable && showAddForm}}">
+    <input class="ex-form-input ex-form-name" placeholder="动作名称" value="{{newCustomName}}" bindinput="onCustomNameInput" adjust-position="{{true}}" />
+    <input class="ex-form-input ex-form-sets" type="number" placeholder="组数" value="{{newCustomSets}}" bindinput="onCustomSetsInput" adjust-position="{{true}}" />
+    <input class="ex-form-input ex-form-reps" type="number" placeholder="次数" value="{{newCustomReps}}" bindinput="onCustomRepsInput" adjust-position="{{true}}" />
+    <input class="ex-form-input ex-form-weight" type="digit" placeholder="重量(kg)" value="{{newCustomWeight}}" bindinput="onCustomWeightInput" adjust-position="{{true}}" />
+    <view class="ex-form-confirm" bindtap="onAddCustomExercise">确认</view>
+  </view>
+
+  <!-- Delete plan -->
+  <view class="delete-section" wx:if="{{isSelectable && isInLibrary}}">
+    <view class="delete-plan-btn" bindtap="onDeletePlan">🗑️ 删除此计划</view>
+  </view>
+
+  <!-- Buttons -->
+  <view class="bottom-bar">
+    <block wx:if="{{isSelectable}}">
+      <view class="bottom-two-btns">
+        <view class="btn-save" wx:if="{{isInLibrary}}" bindtap="onEditPlan">编辑计划</view>
+        <view class="btn-save" wx:else bindtap="onSaveToLibrary">保存到全部计划</view>
+        <view class="btn-start" bindtap="onStartTrainingNow">立即开始训练（已选 {{selectedCount}} 个）</view>
+      </view>
+    </block>
+    <view class="start-btn" wx:else bindtap="onStartWorkout">开始训练</view>
+  </view>
+</view>

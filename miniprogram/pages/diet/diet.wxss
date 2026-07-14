@@ -1,0 +1,207 @@
+page { height: 100vh; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif; }
+.scrollarea { flex: 1; overflow-y: hidden; }
+
+/* Login Gate */
+.login-gate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20rpx; padding: 80rpx 48rpx; }
+.login-icon { font-size: 80rpx; }
+.login-text { font-size: 28rpx; color: var(--text-secondary); }
+.login-btn-inline { width: 400rpx; margin-top: 20rpx; padding: 22rpx 0; background: var(--green); color: #fff; border-radius: 44rpx; font-size: 30rpx; font-weight: 600; border: none; text-align: center; }
+
+.date-switcher {
+  display: flex; align-items: center; justify-content: center;
+  padding: 24rpx; gap: 32rpx;
+}
+.date-arrow {
+  width: 56rpx; height: 56rpx; border-radius: 50%;
+  background: var(--bg-card); border: 2rpx solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36rpx; color: var(--text-secondary);
+}
+.date-text {
+  font-size: 30rpx; font-weight: 600; color: var(--text-primary);
+  min-width: 220rpx; text-align: center; padding: 8rpx 0;
+  border-bottom: 2rpx dashed var(--border-color);
+}
+
+/* Photo button */
+.photo-btn-wrap { padding: 0 24rpx 8rpx; }
+.photo-btn {
+  display: flex; align-items: center; justify-content: center; gap: 12rpx;
+  width: 100%; padding: 24rpx 0;
+  background: var(--blue-light); border: 3rpx dashed var(--blue);
+  border-radius: var(--border-radius);
+}
+.photo-icon { font-size: 40rpx; }
+.photo-label { font-size: 28rpx; color: var(--blue); font-weight: 500; }
+
+/* Photo preview */
+.photo-preview-panel {
+  margin: 0 24rpx 16rpx; padding: 24rpx;
+  background: var(--bg-card); border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+.photo-preview-img {
+  width: 200rpx; height: 200rpx; border-radius: 16rpx;
+  display: block; margin: 0 auto 16rpx;
+}
+.photo-info { text-align: center; margin-bottom: 12rpx; }
+.photo-hint { font-size: 26rpx; color: var(--text-secondary); }
+.meal-highlight { color: var(--green); font-weight: 600; }
+.ai-badge {
+  font-size: 22rpx; color: #fff; background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 2rpx 10rpx; border-radius: 8rpx;
+}
+.photo-error-hint {
+  display: block; margin-top: 8rpx;
+  font-size: 22rpx; color: var(--orange);
+}
+
+/* Loading */
+.photo-loading {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 32rpx 0; gap: 12rpx;
+}
+.loading-spinner { font-size: 56rpx; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.loading-text { font-size: 28rpx; color: var(--text-primary); font-weight: 500; }
+.loading-hint { font-size: 22rpx; color: var(--text-hint); }
+.photo-empty {
+  text-align: center; padding: 24rpx 0;
+  font-size: 26rpx; color: var(--text-hint);
+}
+
+.candidate-list { display: flex; flex-direction: column; gap: 8rpx; margin-bottom: 12rpx; }
+.candidate-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx; background: var(--bg-page); border-radius: 12rpx;
+  border: 2rpx solid var(--border-color);
+}
+.candidate-ai {
+  border-color: #d4c5f0; background: #faf8ff;
+}
+.select-hint { display: block; font-size: 22rpx; color: var(--text-hint); margin-top: 4rpx; }
+
+/* Selection bar */
+.selection-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8rpx 4rpx 12rpx;
+}
+.selection-count { font-size: 24rpx; color: var(--text-secondary); font-weight: 500; }
+.selection-actions { display: flex; gap: 16rpx; }
+.selection-action { font-size: 24rpx; color: var(--blue); }
+
+/* Candidate checkbox */
+.candidate-checkbox {
+  width: 40rpx; height: 40rpx; border-radius: 50%;
+  border: 2rpx solid #ccc; flex-shrink: 0; margin-right: 16rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; color: #fff; font-weight: 700;
+  transition: all 0.15s;
+}
+.checkbox-on {
+  background: var(--green); border-color: var(--green);
+}
+.candidate-checked {
+  background: #e8f5e9; border-color: var(--green);
+}
+
+.candidate-left { flex: 1; min-width: 0; }
+.candidate-name { font-size: 28rpx; font-weight: 500; color: var(--text-primary); display: block; }
+.candidate-macros { font-size: 20rpx; color: var(--text-hint); display: block; margin-top: 4rpx; }
+.candidate-right { text-align: right; flex-shrink: 0; margin-left: 16rpx; }
+.candidate-portion { font-size: 24rpx; color: var(--text-hint); display: block; }
+.candidate-cal { font-size: 26rpx; color: var(--orange); font-weight: 500; display: block; margin-top: 2rpx; }
+
+/* Manual add + Serving controls */
+.photo-add-manual { font-size: 24rpx; color: var(--green); padding: 4rpx 12rpx; margin-left: auto; font-weight: 500; }
+.candidate-serving { display: flex; align-items: center; gap: 10rpx; margin-left: 12rpx; flex-shrink: 0; }
+.serving-btn { width: 44rpx; height: 44rpx; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 32rpx; color: var(--text-secondary); }
+.serving-count { font-size: 22rpx; color: var(--text-primary); min-width: 44rpx; text-align: center; font-weight: 500; }
+
+/* Confirm button */
+.photo-confirm-btn {
+  padding: 16rpx 36rpx; border-radius: 32rpx;
+  text-align: center; font-size: 28rpx; font-weight: 600;
+  background: #e0e0e0; color: #999;
+  transition: all 0.15s;
+}
+.confirm-active {
+  background: var(--green); color: #fff;
+}
+
+.photo-actions {
+  display: flex; justify-content: center; align-items: center; gap: 16rpx; flex-wrap: wrap;
+}
+.photo-retry-btn {
+  font-size: 26rpx; color: var(--orange); font-weight: 500;
+  padding: 12rpx 0;
+}
+.photo-cancel {
+  font-size: 26rpx; color: var(--text-hint); padding: 12rpx 0;
+}
+
+/* Meal Picker */
+.meal-picker {
+  border-top: 2rpx solid var(--border-color); padding-top: 20rpx; margin-top: 16rpx;
+  display: flex; flex-direction: column; align-items: center; gap: 12rpx;
+}
+.meal-picker-title { font-size: 28rpx; font-weight: 600; color: var(--text-primary); }
+.meal-picker-subtitle { font-size: 22rpx; color: var(--text-hint); }
+.meal-picker-list { display: flex; gap: 12rpx; flex-wrap: wrap; justify-content: center; }
+.meal-picker-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6rpx;
+  padding: 18rpx 24rpx; border-radius: 16rpx;
+  background: var(--bg-page); border: 2rpx solid var(--border-color);
+  min-width: 110rpx;
+}
+.meal-picker-suggested {
+  border-color: var(--green); background: #e8f5e9;
+}
+.meal-picker-icon { font-size: 36rpx; }
+.meal-picker-name { font-size: 24rpx; font-weight: 500; color: var(--text-primary); }
+.meal-picker-tag {
+  font-size: 18rpx; color: #fff; background: var(--green);
+  padding: 1rpx 8rpx; border-radius: 8rpx;
+}
+.meal-picker-back {
+  font-size: 24rpx; color: var(--text-hint); padding: 8rpx 0;
+}
+
+/* Calorie */
+.calorie-center { display: flex; flex-direction: column; align-items: center; margin-bottom: 24rpx; }
+.calorie-ring {
+  width: 180rpx; height: 180rpx; border-radius: 50%;
+  border: 8rpx solid var(--green);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-bottom: 12rpx;
+}
+.ring-number { font-size: 48rpx; font-weight: 700; color: var(--text-primary); line-height: 1; }
+.ring-unit { font-size: 24rpx; color: var(--text-secondary); margin-top: 4rpx; }
+.ring-goal { font-size: 24rpx; color: var(--text-hint); }
+
+/* Meals */
+.meal-section { margin: 0 24rpx 8rpx; }
+.meal-header { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 0 12rpx; }
+.meal-title { font-size: 28rpx; font-weight: 600; color: var(--text-primary); }
+.meal-add { font-size: 24rpx; color: var(--green); }
+
+.food-list {
+  background: var(--bg-card); border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color); overflow: hidden;
+}
+.food-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20rpx 24rpx; border-bottom: 2rpx solid var(--border-color);
+}
+.food-item:last-child { border-bottom: none; }
+.food-info { display: flex; flex-direction: column; gap: 4rpx; }
+.food-name { font-size: 28rpx; color: var(--text-primary); }
+.food-portion { font-size: 22rpx; color: var(--text-hint); }
+.food-calories { font-size: 26rpx; color: var(--orange); font-weight: 500; }
+
+.meal-empty {
+  padding: 24rpx; text-align: center; color: var(--text-hint); font-size: 24rpx;
+  background: var(--bg-card); border-radius: var(--border-radius);
+  border: 2rpx dashed var(--border-color);
+}
+.empty-hint { padding: 48rpx 0; text-align: center; color: var(--text-hint); font-size: 26rpx; }

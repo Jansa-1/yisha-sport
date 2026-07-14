@@ -1,0 +1,89 @@
+<navigation-bar title="{{isEdit ? '编辑训练计划' : '创建训练计划'}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- Plan Name - outside scroll-view for Skyline input focus -->
+<view class="card name-card">
+  <text class="field-label">计划名称</text>
+  <input class="name-input" placeholder="例如：臀腿训练" value="{{planName}}" bindinput="onNameInput" adjust-position="{{false}}" />
+</view>
+
+<scroll-view class="scrollarea" scroll-y>
+  <!-- Plan Icon -->
+  <view class="card">
+    <text class="field-label">计划图标</text>
+    <view class="icon-picker">
+      <view class="icon-option {{selectedIcon === item.icon && !selectedIconImage ? 'icon-selected' : ''}}"
+        wx:for="{{iconPresets}}" wx:key="icon"
+        data-icon="{{item.icon}}" bindtap="onSelectIcon">
+        <text class="icon-emoji">{{item.icon}}</text>
+        <text class="icon-label">{{item.label}}</text>
+      </view>
+    </view>
+    <view class="upload-row">
+      <view class="upload-btn" bindtap="onUploadIcon">
+        <text>📷 从手机上传</text>
+      </view>
+      <image wx:if="{{selectedIconImage}}" class="upload-preview" src="{{selectedIconImage}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <!-- Category -->
+  <view class="card">
+    <text class="field-label">训练类型</text>
+    <view class="pill-row">
+      <view class="pill {{selectedCategory === item.key ? 'pill-active' : ''}}"
+        wx:for="{{categories}}" wx:key="key"
+        data-key="{{item.key}}" bindtap="onCategoryTap">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- Difficulty -->
+  <view class="card">
+    <text class="field-label">难度等级</text>
+    <view class="pill-row">
+      <view class="pill {{selectedDifficulty === item.key ? 'pill-active' : ''}}"
+        wx:for="{{difficulties}}" wx:key="key"
+        data-key="{{item.key}}" bindtap="onDifficultyTap">{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- Custom Exercise Form -->
+  <view class="card">
+    <text class="field-label">训练动作 ({{selectedExercises.length}})</text>
+    <!-- Inline add form -->
+    <view class="add-ex-form">
+      <input class="ex-form-input ex-form-name" placeholder="动作名称" value="{{newExName}}" bindinput="onNewExName" />
+      <input class="ex-form-input ex-form-sets" type="number" placeholder="组数" value="{{newExSets}}" bindinput="onNewExSets" />
+      <input class="ex-form-input ex-form-reps" type="number" placeholder="次数" value="{{newExReps}}" bindinput="onNewExReps" />
+      <input class="ex-form-input ex-form-weight" type="digit" placeholder="重量(kg)" value="{{newExWeight}}" bindinput="onNewExWeight" />
+      <view class="ex-form-add-btn" bindtap="onAddExercise">{{editIndex >= 0 ? '更新' : '添加'}}</view>
+      <view class="ex-form-cancel-btn" wx:if="{{editIndex >= 0}}" bindtap="onCancelEdit">取消</view>
+    </view>
+
+    <!-- Exercise list -->
+    <view wx:if="{{selectedExercises.length > 0}}" class="ex-list"
+      catch:touchmove="onExDragMove" catch:touchend="onExDragEnd">
+      <view class="ex-row {{editIndex === index ? 'ex-editing' : ''}} {{dragState.active && dragState.index === index ? 'ex-dragging' : ''}}"
+        wx:for="{{selectedExercises}}" wx:key="tempId"
+        data-index="{{index}}" bindtap="onEditExercise">
+        <view class="ex-drag-handle"
+          bindtouchstart="onExDragStart" data-index="{{index}}">
+          <text>☰</text>
+        </view>
+        <text class="ex-index">{{index + 1}}</text>
+        <text class="ex-name">{{item.name}}</text>
+        <text class="ex-params">{{item.customSets}}组 × {{item.customReps}}次<text wx:if="{{item.customWeight}}"> · {{item.customWeight}}kg</text></text>
+        <text class="ex-remove" data-temp-id="{{item.tempId}}" catch:tap="onRemoveExercise">✕</text>
+      </view>
+    </view>
+    <view wx:else class="empty-hint">
+      <text>请添加训练动作</text>
+    </view>
+  </view>
+
+  <!-- Save Button -->
+  <view class="save-wrap">
+    <view class="save-btn" bindtap="onSave">保存计划</view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>

@@ -1,0 +1,176 @@
+<navigation-bar title="我的" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+
+  <!-- Section 1: WeChat Login / User Info -->
+  <view class="card user-card">
+    <block wx:if="{{isLoggedIn}}">
+      <view class="avatar-wrap" bindtap="onEditAvatar">
+        <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view class="avatar-edit-mask">
+          <text class="avatar-edit-icon">📷</text>
+        </view>
+      </view>
+
+      <view class="nickname-row" wx:if="{{!showNicknameEdit}}">
+        <text class="nickname">{{nickName}}</text>
+        <text class="nickname-edit-icon" bindtap="onToggleNicknameEdit">✏️</text>
+      </view>
+      <view class="nickname-edit-row" wx:else>
+        <input class="nickname-input" type="text" value="{{editNickname}}" bindinput="onNicknameInput" placeholder="请输入昵称" adjust-position="{{true}}" focus="{{true}}" maxlength="20" />
+        <view class="nickname-save-btn" bindtap="onSaveNickname">保存</view>
+      </view>
+
+      <view class="logout-btn" bindtap="onLogout">退出登录</view>
+    </block>
+    <block wx:else>
+      <text class="login-hint">登录后同步你的运动数据</text>
+      <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
+        微信一键登录
+      </button>
+      <view class="login-privacy-row"><text class="login-privacy-text">登录即表示同意</text><text class="login-privacy-link" bindtap="onShowPrivacy">《隐私保护指引》</text></view>
+    </block>
+  </view>
+
+  <!-- Sections below require login -->
+  <block wx:if="{{isLoggedIn}}">
+
+  <!-- Section 2: Health Profile -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">健康档案</text>
+      <text class="card-edit" bindtap="onToggleProfileEdit">{{showProfileEdit ? '取消' : '编辑'}}</text>
+    </view>
+    <block wx:if="{{!showProfileEdit && healthProfile}}">
+      <view class="info-row">
+        <text class="info-label">身高</text>
+        <text class="info-value">{{healthProfile.height}} cm</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">年龄</text>
+        <text class="info-value">{{healthProfile.age}} 岁</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">性别</text>
+        <text class="info-value">{{healthProfile.gender === 'male' ? '男' : '女'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">当前体重</text>
+        <text class="info-value">{{latestWeight ? latestWeight + ' kg' : '未记录'}}</text>
+      </view>
+    </block>
+    <block wx:if="{{showProfileEdit}}">
+      <view class="edit-row">
+        <text class="edit-label">性别</text>
+        <view class="gender-row">
+          <view class="gender-btn {{editGender === 'male' ? 'gender-selected' : ''}}" data-gender="male" bindtap="onGenderTap">男</view>
+          <view class="gender-btn {{editGender === 'female' ? 'gender-selected' : ''}}" data-gender="female" bindtap="onGenderTap">女</view>
+        </view>
+      </view>
+      <view class="edit-row">
+        <text class="edit-label">身高(cm)</text>
+        <input class="edit-input" type="digit" value="{{editHeight}}" bindinput="onHeightInput" placeholder="请输入身高" adjust-position="{{false}}"/>
+      </view>
+      <view class="edit-row">
+        <text class="edit-label">年龄</text>
+        <input class="edit-input" type="number" value="{{editAge}}" bindinput="onAgeInput" placeholder="请输入年龄" adjust-position="{{false}}"/>
+      </view>
+      <view class="save-btn" bindtap="onSaveProfile">保存</view>
+    </block>
+  </view>
+
+  <!-- Section 3: Weight Goal Progress -->
+  <view class="card" wx:if="{{weightGoal}}">
+    <view class="card-header">
+      <text class="card-title">体重目标</text>
+      <text class="card-edit" bindtap="onToggleGoalEdit">{{showGoalEdit ? '取消' : '编辑'}}</text>
+    </view>
+    <block wx:if="{{!showGoalEdit}}">
+      <view class="goal-row">
+        <text class="goal-weight">{{weightGoal.startWeight}} kg</text>
+        <view class="goal-progress-track">
+          <view class="goal-progress-fill" style="width: {{goalProgress > 100 ? 100 : goalProgress}}%;"></view>
+        </view>
+        <text class="goal-weight">{{weightGoal.targetWeight}} kg</text>
+      </view>
+      <view class="goal-detail">
+        <text wx:if="{{weightRemaining > 0}}">距离目标还有 {{weightRemaining}} kg</text>
+        <text wx:else>🎉 目标已达成！</text>
+        <text wx:if="{{weightGoalDaysRemaining > 0}}" class="goal-days"> | 距离截止日期还剩 {{weightGoalDaysRemaining}} 天</text>
+      </view>
+    </block>
+    <view class="goal-edit-form" wx:else>
+      <view class="edit-row">
+        <text class="edit-label">目标体重 (kg)</text>
+        <input class="edit-input" type="digit" value="{{editGoalWeight}}" bindinput="onGoalWeightInput" placeholder="如 65" adjust-position="{{false}}"/>
+      </view>
+      <view class="edit-row">
+        <text class="edit-label">截止日期</text>
+        <view class="edit-picker" bindtap="onTapDatePicker" data-field="editGoalDate">{{editGoalDate || '请选择日期'}}</view>
+      </view>
+      <view class="save-btn" bindtap="onSaveGoal">更新目标</view>
+    </view>
+  </view>
+
+  <!-- No goal: inline setting form -->
+  <view class="card" wx:if="{{!weightGoal}}">
+    <view class="card-header">
+      <text class="card-title">体重目标</text>
+    </view>
+    <view class="goal-edit-form">
+      <view class="edit-row">
+        <text class="edit-label">目标体重 (kg)</text>
+        <input class="edit-input" type="digit" value="{{editGoalWeight}}" bindinput="onGoalWeightInput" placeholder="如 65" adjust-position="{{false}}"/>
+      </view>
+      <view class="edit-row">
+        <text class="edit-label">截止日期</text>
+        <view class="edit-picker" bindtap="onTapDatePicker" data-field="editGoalDate">{{editGoalDate || '请选择日期'}}</view>
+      </view>
+      <view class="save-btn" bindtap="onSaveGoal">设定目标</view>
+    </view>
+  </view>
+
+  <!-- Section 4: Quick Links -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">快捷入口</text>
+    </view>
+    <view class="menu-item" bindtap="onNavToBody">
+      <text>⚖️ 身体数据管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onNavToFitness">
+      <text>🏋️ 我的训练</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onNavToDiet">
+      <text>🥗 饮食记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+  </block>
+</scroll-view>
+
+<!-- Root-level date picker overlay (picker-view scroll wheels) -->
+<view class="picker-overlay" hidden="{{!showDateOverlay}}" bindtap="onCancelDatePicker">
+  <view class="picker-overlay-box" catch:tap="noop">
+    <view class="picker-overlay-header">
+      <text class="picker-overlay-cancel" bindtap="onCancelDatePicker">取消</text>
+      <text class="picker-overlay-title">选择日期</text>
+      <text class="picker-overlay-confirm" bindtap="onConfirmDatePicker">确定</text>
+    </view>
+    <picker-view value="{{datePickerValue}}" bindchange="onPickerViewChange" indicator-style="height:50rpx;" style="width:100%;height:250rpx;">
+      <picker-view-column>
+        <view wx:for="{{dateYears}}" wx:key="*this" class="picker-view-item">{{item}}年</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{dateMonths}}" wx:key="*this" class="picker-view-item">{{item}}月</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{dateDays}}" wx:key="*this" class="picker-view-item">{{item}}日</view>
+      </picker-view-column>
+    </picker-view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+<navigation-bar title="{{displayDate ? displayDate + ' 训练记录' : '训练详情'}}" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- Loading -->
+<view class="status-page" wx:if="{{loading}}">
+  <text class="status-icon">⏳</text>
+  <text class="status-text">加载中...</text>
+</view>
+
+<!-- Error -->
+<view class="status-page" wx:elif="{{hasError}}">
+  <text class="status-icon">⚠️</text>
+  <text class="status-text">加载失败，请返回重试</text>
+</view>
+
+<!-- Has Records -->
+<scroll-view class="scrollarea" scroll-y type="list" wx:elif="{{records.length > 0}}">
+  <block wx:for="{{records}}" wx:key="id" wx:for-item="record">
+    <view class="record-section">
+      <view class="record-header">
+        <text class="record-plan-name">{{record.planName}}</text>
+        <text class="record-duration">⏱️ {{record.durationMinutes}}分钟</text>
+      </view>
+
+      <view class="exercise-list">
+        <view class="exercise-row {{item.completed ? 'completed' : ''}}"
+          wx:for="{{record.exercises}}" wx:key="exerciseId" wx:for-item="item">
+          <view class="ex-seq {{item.completed ? 'seq-done' : 'seq-pending'}}">
+            <text wx:if="{{item.completed}}">✓</text>
+            <text wx:else>{{index + 1}}</text>
+          </view>
+          <text class="ex-icon">{{item.icon}}</text>
+          <view class="ex-info">
+            <text class="ex-name">{{item.exerciseName}}</text>
+            <text class="ex-params">
+              目标 {{item.targetSets}}×{{item.targetReps}}<text wx:if="{{item.targetWeight}}"> · {{item.targetWeight}}kg</text>
+              <block wx:if="{{item.actualSets}}"> | 实际 {{item.actualSets}}×{{item.actualReps}}<text wx:if="{{item.actualWeight}}"> · {{item.actualWeight}}kg</text></block>
+            </text>
+            <text class="ex-notes" wx:if="{{item.notes}}">📝 {{item.notes}}</text>
+          </view>
+          <text class="ex-status">{{item.completed ? '✅' : '⭕'}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+<!-- Empty -->
+<view class="status-page" wx:else>
+  <text class="status-icon">📋</text>
+  <text class="status-text">暂无训练记录</text>
+</view>

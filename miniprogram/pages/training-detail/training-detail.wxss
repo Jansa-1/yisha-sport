@@ -1,0 +1,59 @@
+page { height: 100vh; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif; }
+.scrollarea { flex: 1; overflow-y: hidden; }
+
+/* Status page (loading / error / empty) */
+.status-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 80rpx 48rpx;
+}
+.status-icon { font-size: 80rpx; }
+.status-text { font-size: 28rpx; color: var(--text-hint); }
+
+.record-section {
+  margin: 16rpx 24rpx;
+}
+.record-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16rpx 0;
+}
+.record-plan-name {
+  font-size: 30rpx; font-weight: 700; color: var(--text-primary);
+}
+.record-duration {
+  font-size: 24rpx; color: var(--text-hint);
+}
+
+.exercise-list {
+  margin: 0 24rpx;
+  background: var(--bg-card); border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color); overflow: hidden;
+}
+.exercise-row {
+  display: flex; align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 2rpx solid var(--border-color);
+}
+.exercise-row:last-child { border-bottom: none; }
+.exercise-row.completed { background: #f8fef9; }
+
+.ex-seq {
+  width: 48rpx; height: 48rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; font-weight: 600; margin-right: 16rpx;
+}
+.seq-done { background: var(--green); color: #fff; }
+.seq-pending { background: var(--border-color); color: var(--text-hint); }
+
+.ex-icon { font-size: 32rpx; margin-right: 16rpx; }
+.ex-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.ex-name { font-size: 28rpx; font-weight: 500; color: var(--text-primary); }
+.ex-params { font-size: 22rpx; color: var(--text-hint); }
+.ex-notes { font-size: 20rpx; color: #b0a060; display: block; margin-top: 4rpx; }
+.ex-status { font-size: 28rpx; }
+
+.empty-page { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-hint); font-size: 28rpx; }

@@ -1,0 +1,182 @@
+<navigation-bar title="体质" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- Login Gate -->
+<view class="login-gate" wx:if="{{!isLoggedIn}}">
+  <text class="login-icon">🔒</text>
+  <text class="login-text">请先登录</text>
+  <text class="login-desc" style="font-size:24rpx;color:var(--text-hint);">前往「我的」页面完成登录后即可使用</text>
+  <view class="login-btn-inline" bindtap="onGoToProfile">前往登录</view>
+</view>
+
+<scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}" wx:else>
+
+  <!-- ===== 1. BMI Card ===== -->
+  <view class="card bmi-card" wx:if="{{latestWeight && profile}}">
+    <view class="bmi-hero">
+      <text class="bmi-value">{{bmi}}</text>
+      <view class="bmi-hero-right">
+        <text class="bmi-hero-label">BMI</text>
+        <view class="bmi-hero-cat" style="background: {{bmiCategory === 'underweight' ? '#3B8EFA' : bmiCategory === 'normal' ? '#07C160' : bmiCategory === 'overweight' ? '#FA9D3B' : '#EE5A5A'}}20; color: {{bmiCategory === 'underweight' ? '#3B8EFA' : bmiCategory === 'normal' ? '#07C160' : bmiCategory === 'overweight' ? '#FA9D3B' : '#EE5A5A'}};">
+          {{bmiCategoryLabel}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Gauge bar with zone labels inside -->
+    <view class="bmi-bar-wrap">
+      <view class="bmi-bar">
+        <view class="bmi-zone" wx:for="{{bmiZones}}" wx:key="key"
+          style="flex: {{item.flex}}; background: {{item.color}};">
+          <text class="bmi-zone-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view class="bmi-pointer" style="left: {{bmiPct}}%;">
+        <view class="bmi-pointer-dot"></view>
+      </view>
+    </view>
+
+    <!-- Boundary marks -->
+    <view class="bmi-marks">
+      <text class="bmi-mark" wx:for="{{bmiMarks}}" wx:key="value"
+        style="left: {{item.pct}}%;">{{item.value}}</text>
+    </view>
+
+    <!-- Personal suggestion -->
+    <view class="bmi-advice" style="background: {{bmiCategory === 'underweight' ? '#EBF3FF' : bmiCategory === 'normal' ? '#E8F8EE' : bmiCategory === 'overweight' ? '#FFF7EB' : '#FDECEC'}};">
+      <text class="bmi-advice-icon">💡</text>
+      <text class="bmi-advice-text">{{bmiAdvice}}</text>
+    </view>
+  </view>
+
+  <!-- No Profile Placeholder -->
+  <view class="card empty-card" wx:else>
+    <text class="empty-icon">📊</text>
+    <text class="empty-title">暂无身体数据</text>
+    <text class="empty-desc">前往「我的」页面完善身高体重信息</text>
+  </view>
+
+  <!-- ===== 2. Record Form Card ===== -->
+  <view class="card record-card" wx:if="{{showRecordInput}}">
+    <view class="card-header">
+      <text>📝 记录数据</text>
+      <text class="record-link" bindtap="onCancelRecord">收起</text>
+    </view>
+
+    <view class="form-row">
+      <text class="form-label">日期</text>
+      <view class="picker-display" bindtap="onTapDatePicker" data-field="formDate">{{formDate || '请选择日期'}}</view>
+    </view>
+
+    <view class="form-section-title">基础数据</view>
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="form-item-label">体重 (kg)</text>
+        <input class="form-item-input" type="digit" placeholder="如 72.5" value="{{formWeight}}" data-field="formWeight" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">体脂率 (%)</text>
+        <input class="form-item-input" type="digit" placeholder="如 18" value="{{formBodyFat}}" data-field="formBodyFat" bindinput="onFormInput" />
+      </view>
+    </view>
+
+    <view class="form-section-title">围度数据</view>
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="form-item-label">胸围 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 95" value="{{formChest}}" data-field="formChest" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">腰围 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 82" value="{{formWaist}}" data-field="formWaist" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">臀围 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 98" value="{{formHips}}" data-field="formHips" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">臂围 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 32" value="{{formBiceps}}" data-field="formBiceps" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">大腿围·左 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 55" value="{{formThighLeft}}" data-field="formThighLeft" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">大腿围·右 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 55" value="{{formThighRight}}" data-field="formThighRight" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">小腿围·左 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 36" value="{{formCalfLeft}}" data-field="formCalfLeft" bindinput="onFormInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-item-label">小腿围·右 (cm)</text>
+        <input class="form-item-input" type="digit" placeholder="如 36" value="{{formCalfRight}}" data-field="formCalfRight" bindinput="onFormInput" />
+      </view>
+    </view>
+
+    <view class="form-hint">填多少存多少，不填的项不记录</view>
+
+    <view class="record-btns">
+      <view class="record-btn-confirm" bindtap="onConfirmRecord">保存记录</view>
+    </view>
+  </view>
+
+  <!-- ===== 3. Unified Health Data List ===== -->
+  <view class="card">
+    <view class="card-header">
+      <text>📏 健康数据</text>
+      <text class="record-link" bindtap="onToggleRecord">{{showRecordInput ? '取消' : '+ 记录'}}</text>
+    </view>
+
+    <!-- Weight row -->
+    <view class="metric-row {{activeChart === 'weight' ? 'metric-row-active' : ''}}"
+      data-key="weight" bindtap="onMetricTap">
+      <view class="metric-left">
+        <text class="metric-label">体重</text>
+        <text class="metric-value">{{latestWeight || '--'}}<text class="metric-unit"> kg</text></text>
+      </view>
+      <text class="metric-arrow">›</text>
+    </view>
+
+    <view class="metric-divider"></view>
+
+    <!-- Body measurement rows -->
+    <block wx:for="{{measurementKeys}}" wx:key="*this">
+      <view class="metric-row {{activeChart === item ? 'metric-row-active' : ''}}"
+        data-key="{{item}}" bindtap="onMetricTap">
+        <view class="metric-left">
+          <text class="metric-label">{{measurementLabels[item].label}}</text>
+          <text class="metric-value">
+            {{bodyMetrics && bodyMetrics[item] ? bodyMetrics[item] : '--'}}<text class="metric-unit"> {{measurementLabels[item].unit}}</text>
+          </text>
+        </view>
+        <text class="metric-arrow">›</text>
+      </view>
+    </block>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+  <!-- Root-level date picker overlay (picker-view scroll wheels) -->
+  <view class="picker-overlay" hidden="{{!showDateOverlay}}" bindtap="onCancelDatePicker">
+    <view class="picker-overlay-box" catch:tap="noop">
+      <view class="picker-overlay-header">
+        <text class="picker-overlay-cancel" bindtap="onCancelDatePicker">取消</text>
+        <text class="picker-overlay-title">选择日期</text>
+        <text class="picker-overlay-confirm" bindtap="onConfirmDatePicker">确定</text>
+      </view>
+      <picker-view value="{{datePickerValue}}" bindchange="onPickerViewChange" indicator-style="height:50rpx;" style="width:100%;height:250rpx;">
+        <picker-view-column>
+          <view wx:for="{{dateYears}}" wx:key="*this" class="picker-view-item">{{item}}年</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{dateMonths}}" wx:key="*this" class="picker-view-item">{{item}}月</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{dateDays}}" wx:key="*this" class="picker-view-item">{{item}}日</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>

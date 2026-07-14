@@ -1,0 +1,171 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+}
+.scrollarea { flex: 1; overflow-y: hidden; }
+
+/* ---- Common Card ---- */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+}
+.card-compact { padding: 18rpx 24rpx; }
+
+.field-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+/* ---- Gender Selector ---- */
+.gender-row { display: flex; gap: 16rpx; }
+.gender-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 20rpx 0;
+  border-radius: 28rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border: 2rpx solid var(--border-color);
+  transition: all 0.2s;
+}
+.gender-active {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+.gender-icon {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.gender-hint {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: var(--text-hint);
+  text-align: center;
+}
+
+/* ---- Level Filter ---- */
+.level-row { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.level-chip {
+  flex: 1;
+  min-width: 120rpx;
+  padding: 14rpx 0;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border: 2rpx solid var(--border-color);
+  text-align: center;
+  transition: all 0.2s;
+}
+.level-active {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+  font-weight: 600;
+}
+
+/* ---- Objective Pills (reuse existing) ---- */
+.pill-row { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.pill {
+  flex: 1;
+  min-width: 100rpx;
+  padding: 14rpx 0;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border: 2rpx solid var(--border-color);
+  text-align: center;
+}
+.pill-active { color: #fff; background: var(--green); border-color: var(--green); }
+
+/* ---- Section Header ---- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 20rpx 24rpx 12rpx;
+}
+.section-icon { font-size: 32rpx; }
+.section-title { font-size: 30rpx; font-weight: 700; color: var(--text-primary); }
+.section-badge {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  background: var(--bg-page);
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+  margin-left: 4rpx;
+}
+
+/* ---- Plan Cards ---- */
+.plan-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  padding: 24rpx;
+  margin: 0 24rpx 16rpx;
+}
+.plan-icon-wrap {
+  width: 88rpx; height: 88rpx;
+  border-radius: 50%;
+  background: var(--bg-page);
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.plan-icon { font-size: 44rpx; }
+.plan-icon-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.plan-info { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
+.plan-name { font-size: 30rpx; font-weight: 600; color: var(--text-primary); }
+.plan-desc {
+  font-size: 24rpx;
+  color: var(--text-hint);
+  line-height: 1.4;
+}
+.plan-tags { display: flex; gap: 10rpx; }
+
+/* ---- Tags ---- */
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+.tag-green { background: #e8f5e9; color: #2e7d32; }
+.tag-blue { background: #e3f2fd; color: #1565c0; }
+
+.select-arrow { font-size: 40rpx; color: var(--text-hint); }
+
+/* ---- Empty State ---- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 48rpx;
+  gap: 16rpx;
+}
+.empty-icon { font-size: 80rpx; }
+.empty-title { font-size: 30rpx; font-weight: 600; color: var(--text-primary); }
+.empty-desc { font-size: 26rpx; color: var(--text-hint); text-align: center; line-height: 1.6; }

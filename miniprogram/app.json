@@ -1,0 +1,73 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/fitness/fitness",
+    "pages/diet/diet",
+    "pages/body/body",
+    "pages/body-trend/body-trend",
+    "pages/privacy/privacy",
+    "pages/profile/profile",
+    "pages/workout-detail/workout-detail",
+    "pages/food-search/food-search",
+    "pages/plan-editor/plan-editor",
+    "pages/plan-recommend/plan-recommend",
+    "pages/training-detail/training-detail",
+    "pages/training-summary/training-summary"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/fitness/fitness",
+        "text": "健身",
+        "iconPath": "images/tabbar/fitness.png",
+        "selectedIconPath": "images/tabbar/fitness-active.png"
+      },
+      {
+        "pagePath": "pages/diet/diet",
+        "text": "饮食",
+        "iconPath": "images/tabbar/diet.png",
+        "selectedIconPath": "images/tabbar/diet-active.png"
+      },
+      {
+        "pagePath": "pages/body/body",
+        "text": "体质",
+        "iconPath": "images/tabbar/body.png",
+        "selectedIconPath": "images/tabbar/body-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

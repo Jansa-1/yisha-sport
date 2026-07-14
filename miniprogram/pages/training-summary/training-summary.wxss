@@ -1,0 +1,360 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+}
+
+/* ---- Fixed Top: Month Switcher ---- */
+.fixed-top {
+  flex-shrink: 0;
+}
+
+.month-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 24rpx 8rpx;
+  gap: 24rpx;
+}
+
+.month-arrow {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2rpx solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.arrow-hidden { visibility: hidden; }
+
+.month-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rpx;
+  min-width: 260rpx;
+}
+
+.month-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.month-drop-hint {
+  font-size: 20rpx;
+  color: var(--text-hint);
+}
+
+/* ---- Back-to-current ---- */
+.back-current-bar {
+  display: flex;
+  justify-content: center;
+  padding: 0 24rpx 4rpx;
+}
+
+.back-current-chip {
+  display: inline-flex;
+  padding: 8rpx 20rpx;
+  background: #e8f5e9;
+  border: 2rpx solid var(--green);
+  border-radius: 32rpx;
+  font-size: 22rpx;
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* ---- Overview Hero (compact) ---- */
+.overview-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  padding: 20rpx 24rpx;
+  margin: 8rpx 24rpx;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-radius: var(--border-radius);
+  border: 2rpx solid #a5d6a7;
+}
+
+.overview-label {
+  font-size: 24rpx;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.overview-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36rpx;
+}
+
+.overview-stat {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6rpx;
+}
+
+.overview-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #1b5e20;
+  line-height: 1;
+}
+
+.overview-unit {
+  font-size: 22rpx;
+  color: #4caf50;
+  font-weight: 500;
+}
+
+.overview-divider {
+  width: 2rpx;
+  height: 48rpx;
+  background: #a5d6a7;
+}
+
+/* ---- Chart Section (inside scroll-view) ---- */
+.chart-section {
+  margin: 12rpx 24rpx 0;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  padding: 0 4rpx;
+}
+
+.chart-title-row {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+}
+
+.chart-period-label {
+  font-size: 22rpx;
+  color: var(--text-hint);
+  flex-shrink: 0;
+}
+
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chart-subtitle {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+/* ---- Chart Period Switcher ---- */
+.chart-period-row {
+  display: flex;
+  gap: 4rpx;
+  background: var(--bg-page);
+  border-radius: 24rpx;
+  border: 2rpx solid var(--border-color);
+  padding: 3rpx;
+}
+
+.chart-period-chip {
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: var(--text-hint);
+  font-weight: 500;
+}
+
+.chart-period-active {
+  background: var(--green);
+  color: #fff;
+}
+
+/* ---- Chart Canvas Wrap (image display) ---- */
+.chart-canvas-wrap {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  padding: 12rpx 6rpx;
+  overflow: hidden;
+}
+
+.chart-img {
+  width: 100%;
+  display: block;
+}
+
+.chart-tap-area {
+  position: relative;
+}
+
+.chart-empty-text-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* ---- Chart Tooltip ---- */
+.chart-tooltip {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 10rpx 18rpx;
+  background: rgba(0, 0, 0, 0.78);
+  border-radius: 10rpx;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-tooltip.align-center {
+  transform: translateX(-50%);
+}
+
+.chart-tooltip.align-left {
+  transform: translateX(0);
+}
+
+.chart-tooltip.align-right {
+  transform: translateX(-100%);
+}
+
+.tooltip-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tooltip-value {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---- Chart Empty ---- */
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+
+.chart-empty-text {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* ---- Scrollable Area ---- */
+.table-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.detail-section {
+  padding-top: 12rpx;
+}
+
+/* ---- Summary Table ---- */
+.summary-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  overflow: hidden;
+}
+
+.summary-table-header {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 24rpx;
+  background: var(--bg-page);
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.th-name { flex: 1; font-size: 24rpx; color: var(--text-hint); }
+.th-count { width: 80rpx; text-align: center; font-size: 24rpx; color: var(--text-hint); }
+.th-minutes { width: 120rpx; text-align: right; font-size: 24rpx; color: var(--text-hint); }
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.td-name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.summary-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.td-count {
+  width: 80rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.td-minutes {
+  width: 120rpx;
+  text-align: right;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* ---- Empty ---- */
+.empty-card {
+  padding: 48rpx 24rpx;
+  text-align: center;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: var(--text-hint);
+}
+
+/* ---- Off-screen canvas (hidden) ---- */
+.offscreen-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+}

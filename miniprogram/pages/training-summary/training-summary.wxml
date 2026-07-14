@@ -1,0 +1,139 @@
+<navigation-bar title="训练总结" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- ===== Fixed: Month Switcher ===== -->
+<view class="fixed-top">
+  <view class="month-switcher">
+    <view class="month-arrow" bindtap="onPrevMonth">‹</view>
+    <picker mode="date" fields="month" value="{{pickerMonthValue}}" bindchange="onMonthPickerChange">
+      <view class="month-title-wrap">
+        <text class="month-title">{{monthLabel}}</text>
+        <text class="month-drop-hint">点击选择月份 ▾</text>
+      </view>
+    </picker>
+    <view class="month-arrow {{canNextMonth ? '' : 'arrow-hidden'}}" bindtap="onNextMonth">›</view>
+  </view>
+
+  <view class="back-current-bar" wx:if="{{!isCurrentMonth}}">
+    <view class="back-current-chip" bindtap="onGoCurrentMonth">
+      <text>📍 回到本月</text>
+    </view>
+  </view>
+</view>
+
+<!-- ===== Fixed: Overview Hero (compact) ===== -->
+<view class="overview-card">
+  <view class="overview-stats">
+    <view class="overview-stat">
+      <text class="overview-num">{{totalWorkouts}}</text>
+      <text class="overview-unit">次训练</text>
+    </view>
+    <view class="overview-divider"></view>
+    <view class="overview-stat">
+      <text class="overview-num">{{totalDurationText}}</text>
+      <text class="overview-unit">{{totalDurationUnit}}</text>
+    </view>
+  </view>
+  <text class="overview-label">{{barPeriod === 'year' ? yearLabel : barPeriod === 'week' ? weekLabel : monthLabel}}</text>
+</view>
+
+<!-- ===== Scrollable: Detail Table + Charts ===== -->
+<scroll-view class="table-scroll" scroll-y type="list">
+
+  <!-- Detail Table -->
+  <view class="chart-section detail-section">
+    <view class="chart-header">
+      <text class="chart-title">📋 详细数据</text>
+      <text class="chart-subtitle">{{barPeriod === 'year' ? yearLabel : barPeriod === 'week' ? weekLabel : monthLabel}}</text>
+    </view>
+
+    <view class="summary-card" wx:if="{{barData.length > 0}}">
+      <view class="summary-table-header">
+        <text class="th-name">计划名称</text>
+        <text class="th-count">次数</text>
+        <text class="th-minutes">时长</text>
+      </view>
+      <view class="summary-row" wx:for="{{barData}}" wx:key="planName">
+        <view class="td-name">
+          <view class="summary-dot" style="background: {{item.color}};"></view>
+          <text>{{item.planName}}</text>
+        </view>
+        <text class="td-count">{{item.count}}次</text>
+        <text class="td-minutes">{{item.durationText}}{{item.durationUnit}}</text>
+      </view>
+    </view>
+
+    <view class="empty-card" wx:else>
+      <text class="empty-text">暂无训练记录</text>
+    </view>
+  </view>
+
+  <!-- Bar Chart -->
+  <view class="chart-section">
+    <view class="chart-header">
+      <view class="chart-title-row">
+        <text class="chart-title">📊 训练次数统计</text>
+        <text class="chart-period-label" wx:if="{{barChartSubtitle}}"> · {{barChartSubtitle}}</text>
+      </view>
+      <view class="chart-period-row">
+        <view class="chart-period-chip {{barPeriod === 'week' ? 'chart-period-active' : ''}}"
+          data-period="week" bindtap="onBarPeriodTap">周</view>
+        <view class="chart-period-chip {{barPeriod === 'month' ? 'chart-period-active' : ''}}"
+          data-period="month" bindtap="onBarPeriodTap">月</view>
+        <view class="chart-period-chip {{barPeriod === 'year' ? 'chart-period-active' : ''}}"
+          data-period="year" bindtap="onBarPeriodTap">年</view>
+      </view>
+    </view>
+
+    <view class="chart-canvas-wrap chart-tap-area" wx:if="{{barData.length > 0}}" id="barChartWrap" bindtap="onBarChartTap">
+      <image wx:if="{{barChartImagePath}}" class="chart-img" src="{{barChartImagePath}}" mode="aspectFit" style="height: 320rpx;"></image>
+      <view wx:else class="chart-empty-text-wrap"><text>渲染中...</text></view>
+
+      <view class="chart-tooltip align-{{barTooltip.align || 'center'}}" wx:if="{{barTooltip.visible}}" style="left: {{barTooltip.x}}px; top: {{barTooltip.y}}px;">
+        <text class="tooltip-label">{{barTooltip.label}}</text>
+        <text class="tooltip-value">{{barTooltip.value}}</text>
+      </view>
+    </view>
+
+    <view class="chart-empty" wx:else>
+      <text class="chart-empty-text">暂无训练数据</text>
+    </view>
+  </view>
+
+  <!-- Line Chart -->
+  <view class="chart-section">
+    <view class="chart-header">
+      <view class="chart-title-row">
+        <text class="chart-title">📈 训练时长趋势</text>
+        <text class="chart-period-label" wx:if="{{lineChartSubtitle}}"> · {{lineChartSubtitle}}</text>
+      </view>
+      <view class="chart-period-row">
+        <view class="chart-period-chip {{linePeriod === 'day' ? 'chart-period-active' : ''}}"
+          data-period="day" bindtap="onLinePeriodTap">日</view>
+        <view class="chart-period-chip {{linePeriod === 'week' ? 'chart-period-active' : ''}}"
+          data-period="week" bindtap="onLinePeriodTap">周</view>
+        <view class="chart-period-chip {{linePeriod === 'month' ? 'chart-period-active' : ''}}"
+          data-period="month" bindtap="onLinePeriodTap">月</view>
+      </view>
+    </view>
+
+    <view class="chart-canvas-wrap chart-tap-area" wx:if="{{lineData.length > 0}}" id="lineChartWrap" bindtap="onLineChartTap">
+      <image wx:if="{{lineChartImagePath}}" class="chart-img" src="{{lineChartImagePath}}" mode="aspectFit" style="height: 280rpx;"></image>
+      <view wx:else class="chart-empty-text-wrap"><text>渲染中...</text></view>
+
+      <view class="chart-tooltip align-{{lineTooltip.align || 'center'}}" wx:if="{{lineTooltip.visible}}" style="left: {{lineTooltip.x}}px; top: {{lineTooltip.y}}px;">
+        <text class="tooltip-label">{{lineTooltip.label}}</text>
+        <text class="tooltip-value">{{lineTooltip.value}}</text>
+      </view>
+    </view>
+
+    <view class="chart-empty" wx:else>
+      <text class="chart-empty-text">暂无训练数据</text>
+    </view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+<!-- Hidden canvases for off-screen chart rendering -->
+<canvas type="2d" id="offscreenBarCanvas" class="offscreen-canvas" style="width: 686rpx; height: 320rpx;"></canvas>
+<canvas type="2d" id="offscreenLineCanvas" class="offscreen-canvas" style="width: 686rpx; height: 280rpx;"></canvas>

@@ -1,0 +1,169 @@
+<navigation-bar title="饮食" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+  <!-- Login Gate -->
+  <view class="login-gate" wx:if="{{!isLoggedIn}}">
+    <text class="login-icon">🔒</text>
+    <text class="login-text">请先登录</text>
+    <text class="login-desc" style="font-size:24rpx;color:var(--text-hint);">前往「我的」页面完成登录后即可使用</text>
+    <view class="login-btn-inline" bindtap="onGoToProfile">前往登录</view>
+  </view>
+
+  <block wx:else>
+  <!-- Date Switcher -->
+  <view class="date-switcher">
+    <view class="date-arrow" bindtap="onPrevDay"><text>‹</text></view>
+    <picker mode="date" value="{{selectedDate}}" bindchange="onDateChange">
+      <text class="date-text">{{dateDisplay}}</text>
+    </picker>
+    <view class="date-arrow" bindtap="onNextDay"><text>›</text></view>
+  </view>
+
+  <!-- Photo Recognition Button -->
+  <view class="photo-btn-wrap">
+    <view class="photo-btn" bindtap="onTakePhoto">
+      <text class="photo-icon">📸</text>
+      <text class="photo-label">拍照识食</text>
+    </view>
+  </view>
+
+  <!-- Photo Preview & Recognition Results -->
+  <view class="photo-preview-panel" wx:if="{{showPhotoPreview}}">
+    <image class="photo-preview-img" src="{{photoPath}}" mode="aspectFill"></image>
+
+    <!-- Loading state -->
+    <view class="photo-loading" wx:if="{{photoLoading}}">
+      <text class="loading-spinner">⏳</text>
+      <text class="loading-text">AI 正在识别食物...</text>
+      <text class="loading-hint">预计 3-8 秒</text>
+    </view>
+
+    <!-- Result header -->
+    <view class="photo-info" wx:elif="{{photoCandidates.length > 0 && !showMealPicker}}">
+      <block wx:if="{{photoFromAI}}">
+        <text class="photo-hint"><text class="ai-badge">🤖 AI 识别</text></text>
+      </block>
+      <block wx:else>
+        <text class="photo-hint">常见食物推荐</text>
+        <text class="photo-error-hint" wx:if="{{photoError}}">⚠️ AI 识别失败：{{photoError}}，已为你展示常见食物</text>
+      </block>
+      <text class="select-hint">勾选要添加的食物（可多选）</text>
+      <text class="photo-add-manual" bindtap="onSearchInPreview">+ 手动添加食物</text>
+    </view>
+
+    <!-- Selection bar -->
+    <view class="selection-bar" wx:if="{{!photoLoading && photoCandidates.length > 0 && !showMealPicker}}">
+      <text class="selection-count">已选 {{selectionCount}} 项</text>
+      <view class="selection-actions">
+        <text class="selection-action" bindtap="onSelectAllCandidates">全选</text>
+        <text class="selection-action" bindtap="onDeselectAllCandidates">取消</text>
+      </view>
+    </view>
+
+    <!-- Food candidates with checkboxes -->
+    <view class="candidate-list" wx:if="{{!photoLoading && photoCandidates.length > 0 && !showMealPicker}}">
+      <view class="candidate-item {{photoFromAI ? 'candidate-ai' : ''}} {{selectedCandidateIds[item.id] ? 'candidate-checked' : ''}}"
+        wx:for="{{photoCandidates}}" wx:key="id"
+        data-food-id="{{item.id}}" bindtap="onToggleCandidate">
+        <view class="candidate-checkbox {{selectedCandidateIds[item.id] ? 'checkbox-on' : ''}}">
+          <text wx:if="{{selectedCandidateIds[item.id]}}">✓</text>
+        </view>
+        <view class="candidate-left">
+          <text class="candidate-name">{{item.name}}</text>
+          <text class="candidate-macros" wx:if="{{photoFromAI}}">蛋白质{{item.protein}}g · 碳水{{item.carbs}}g · 脂肪{{item.fat}}g</text>
+        </view>
+        <view class="candidate-right">
+          <text class="candidate-portion">{{item.portion}}</text>
+          <text class="candidate-cal">{{item.calories * (candidateServings[item.id] || 1)}} kcal</text>
+        </view>
+        <view class="candidate-serving">
+          <view class="serving-btn" data-food-id="{{item.id}}" data-delta="-1" catch:tap="onAdjustServing"><text>-</text></view>
+          <text class="serving-count">{{candidateServings[item.id] || 1}}份</text>
+          <view class="serving-btn" data-food-id="{{item.id}}" data-delta="1" catch:tap="onAdjustServing"><text>+</text></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Empty result -->
+    <view class="photo-empty" wx:if="{{!photoLoading && photoCandidates.length === 0 && !showMealPicker}}">
+      <text>未识别到食物，请尝试更清晰的照片</text>
+    </view>
+
+    <!-- Bottom actions -->
+    <view class="photo-actions" wx:if="{{!photoLoading && !showMealPicker}}">
+      <text class="photo-retry-btn" wx:if="{{photoError}}" bindtap="onRetryAI">🔄 重新识别</text>
+      <view class="photo-confirm-btn {{selectionCount > 0 ? 'confirm-active' : ''}}" bindtap="onConfirmSelection">
+        确认选择（{{selectionCount}}）
+      </view>
+      <text class="photo-cancel" bindtap="onCancelPhoto">取消</text>
+    </view>
+
+    <!-- ===== Meal Type Picker ===== -->
+    <view class="meal-picker" wx:if="{{showMealPicker}}">
+      <text class="meal-picker-title">添加到哪一餐？</text>
+      <text class="meal-picker-subtitle">已选 {{selectionCount}} 项 · {{mealTypeNames[suggestedMealType]}}时段建议</text>
+      <view class="meal-picker-list">
+        <view class="meal-picker-btn {{suggestedMealType === mealType ? 'meal-picker-suggested' : ''}}"
+          wx:for="{{mealTypeOrder}}" wx:key="*this" wx:for-item="mealType"
+          data-meal-type="{{mealType}}" bindtap="onPickMealType">
+          <text class="meal-picker-icon">{{mealTypeIcons[mealType]}}</text>
+          <text class="meal-picker-name">{{mealTypeNames[mealType]}}</text>
+          <text class="meal-picker-tag" wx:if="{{suggestedMealType === mealType}}">建议</text>
+        </view>
+      </view>
+      <text class="meal-picker-back" bindtap="onCancelMealPicker">返回修改选择</text>
+    </view>
+  </view>
+
+  <!-- Calorie Summary -->
+  <view class="card">
+    <view wx:if="{{macros && macros.calories > 0}}">
+      <view class="calorie-center">
+        <view class="calorie-ring">
+          <text class="ring-number">{{macros.calories}}</text>
+          <text class="ring-unit">千卡</text>
+        </view>
+        <text class="ring-goal">目标 {{calorieGoal}} 千卡</text>
+      </view>
+      <nutrient-bar
+        protein="{{macros.protein}}"
+        carbs="{{macros.carbs}}"
+        fat="{{macros.fat}}"
+        showLegend="{{true}}">
+      </nutrient-bar>
+    </view>
+    <view wx:else class="empty-hint">
+      <text>今日暂无饮食记录</text>
+    </view>
+  </view>
+
+  <!-- Meal Sections -->
+  <view class="section-title">餐食详情</view>
+  <view class="meal-section"
+    wx:for="{{mealTypeOrder}}" wx:key="*this" wx:for-item="mealType">
+    <view class="meal-header">
+      <text class="meal-title">{{mealTypeIcons[mealType]}} {{mealTypeNames[mealType] || mealType}}</text>
+      <text class="meal-add" data-meal-type="{{mealType}}" bindtap="onAddFood">+ 添加</text>
+    </view>
+    <block wx:if="{{dietLog}}">
+      <view wx:for="{{dietLog.meals}}" wx:key="mealType" wx:for-item="meal">
+        <block wx:if="{{meal.mealType === mealType}}">
+          <view wx:if="{{meal.foods.length > 0}}" class="food-list">
+            <view class="food-item" wx:for="{{meal.foods}}" wx:key="id">
+              <view class="food-info">
+                <text class="food-name">{{item.name}}</text>
+                <text class="food-portion">{{item.portion}}</text>
+              </view>
+              <text class="food-calories">{{item.calories}} kcal</text>
+            </view>
+          </view>
+          <view wx:else class="meal-empty"><text>暂无记录</text></view>
+        </block>
+      </view>
+    </block>
+    <view wx:else class="meal-empty"><text>暂无记录</text></view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+  </block>
+</scroll-view>

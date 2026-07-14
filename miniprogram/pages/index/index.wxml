@@ -1,0 +1,180 @@
+<navigation-bar title="运动健康" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+
+<!-- Loading -->
+<view class="status-page" wx:if="{{loading}}">
+  <text class="status-icon">⏳</text>
+  <text class="status-text">加载中...</text>
+</view>
+
+<!-- Error -->
+<view class="status-page" wx:elif="{{loadError}}">
+  <text class="status-icon">⚠️</text>
+  <text class="status-text">加载失败，请下拉刷新</text>
+</view>
+
+<!-- Normal content -->
+<scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+  <!-- Greeting -->
+  <view class="greeting-section">
+    <text class="greeting-text">{{greeting}}，{{nickname}}！</text>
+    <text class="greeting-date">{{dateDisplay}}</text>
+  </view>
+
+  <!-- Exercise Summary Card -->
+  <view class="card" bindtap="onTapFitness">
+    <view class="card-header">
+      <text class="card-title">🏃 今日运动</text>
+      <text class="card-arrow">详情 ›</text>
+    </view>
+    <view class="metrics-row" wx:if="{{exerciseSummary}}">
+      <summary-card icon="🏋️" value="{{workoutCount}}" unit="项" label="完成训练" color="#FA9D3B"></summary-card>
+      <view class="metric-divider"></view>
+      <summary-card icon="⏱️" value="{{exerciseSummary.durationMinutes}}" unit="分钟" label="运动时长" color="#3B8EFA"></summary-card>
+    </view>
+    <view class="empty-hint" wx:else>
+      <text>暂无运动记录，快去锻炼吧！</text>
+    </view>
+  </view>
+
+  <!-- Weight Goal Card -->
+  <view class="card goal-card" wx:if="{{weightGoal && latestWeight}}" bindtap="onTapBody">
+    <view class="card-header">
+      <text class="card-title">🎯 体重目标</text>
+      <text class="card-arrow">详情 ›</text>
+    </view>
+    <view class="goal-content">
+      <view class="goal-ring">
+        <text class="goal-remaining">{{weightRemaining > 0 ? weightRemaining : 0}}斤</text>
+        <text class="goal-label">距离目标还有</text>
+      </view>
+      <view class="goal-progress-info">
+        <view class="goal-from-to">
+          <text class="goal-current">{{latestWeight}} kg</text>
+          <text class="goal-arrow">→</text>
+          <text class="goal-target">{{weightGoal.targetWeight}} kg</text>
+        </view>
+        <progress class="goal-progress-bar" percent="{{goalProgressClamped}}" stroke-width="12" activeColor="#3B8EFA" backgroundColor="#EEEEEE" border-radius="6"></progress>
+        <view class="goal-days" wx:if="{{weightGoalDaysRemaining > 0}}">
+          <text>距离目标截止日期还剩 {{weightGoalDaysRemaining}} 天</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="goal-edit-hint" wx:if="{{weightGoal}}">
+    <text>💡 如需修改目标体重，请前往「我的」→「健康档案」</text>
+  </view>
+
+  <!-- Weight Goal Setting Card (when no goal yet) -->
+  <view class="card goal-card" wx:elif="{{latestWeight && !weightGoal}}">
+    <view class="card-header">
+      <text class="card-title">🎯 设定体重目标</text>
+    </view>
+    <view class="goal-set-form" wx:if="{{showGoalForm}}">
+      <view class="goal-set-row">
+        <text class="goal-set-label">目标体重</text>
+        <input class="goal-set-input" type="digit" placeholder="如 65" value="{{goalInputWeight}}" bindinput="onGoalWeightInput" />
+        <text class="goal-set-unit">kg</text>
+      </view>
+      <view class="goal-set-row">
+        <text class="goal-set-label">达成日期</text>
+        <view class="goal-set-picker" bindtap="onTapDatePicker" data-field="goalInputDate">{{goalInputDate || '请选择日期'}}</view>
+      </view>
+      <view class="goal-set-btns">
+        <view class="goal-set-cancel" bindtap="onToggleGoalForm">取消</view>
+        <view class="goal-set-confirm" bindtap="onSetGoal">设定目标</view>
+      </view>
+    </view>
+    <view class="goal-set-hint" wx:else bindtap="onToggleGoalForm">
+      <text>当前体重 {{latestWeight}} kg，点击设定目标体重</text>
+    </view>
+  </view>
+
+  <!-- Diet Summary Card -->
+  <view class="card" bindtap="onTapDiet">
+    <view class="card-header">
+      <text class="card-title">🍽️ 今日饮食</text>
+      <text class="card-arrow">详情 ›</text>
+    </view>
+    <view wx:if="{{dietMacros && dietMacros.calories > 0}}">
+      <view class="calorie-row">
+        <view class="calorie-info">
+          <text class="calorie-number">{{dietMacros.calories}}</text>
+          <text class="calorie-unit"> / {{calorieGoal}} 千卡</text>
+        </view>
+        <view class="calorie-pct">{{caloriePercent}}%</view>
+      </view>
+      <progress class="calorie-progress-bar" percent="{{calorieProgress}}" stroke-width="12" activeColor="#07C160" backgroundColor="#EEEEEE" border-radius="6"></progress>
+      <view class="macro-row">
+        <view class="macro-item">
+          <text class="macro-label">蛋白质</text>
+          <text class="macro-value">{{dietMacros.protein}}g</text>
+        </view>
+        <view class="macro-item">
+          <text class="macro-label">碳水</text>
+          <text class="macro-value">{{dietMacros.carbs}}g</text>
+        </view>
+        <view class="macro-item">
+          <text class="macro-label">脂肪</text>
+          <text class="macro-value">{{dietMacros.fat}}g</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-hint" wx:else>
+      <text>暂无饮食记录，开始记录美食吧！</text>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="section-title">快捷操作</view>
+  <view class="quick-actions">
+    <view class="quick-btn" bindtap="onTapFitness">
+      <view class="quick-icon-wrap" style="background: #fef5eb;">
+        <text class="quick-icon">🏋️</text>
+      </view>
+      <text class="quick-label">开始锻炼</text>
+    </view>
+    <view class="quick-btn" bindtap="onTapDiet">
+      <view class="quick-icon-wrap" style="background: #ebf3fe;">
+        <text class="quick-icon">🥗</text>
+      </view>
+      <text class="quick-label">记录饮食</text>
+    </view>
+    <view class="quick-btn" bindtap="onTapBody">
+      <view class="quick-icon-wrap" style="background: #e8f8ef;">
+        <text class="quick-icon">⚖️</text>
+      </view>
+      <text class="quick-label">记录体重</text>
+    </view>
+    <view class="quick-btn" bindtap="onTapProfile">
+      <view class="quick-icon-wrap" style="background: #f0effe;">
+        <text class="quick-icon">👤</text>
+      </view>
+      <text class="quick-label">我的</text>
+    </view>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>
+
+<!-- Root-level date picker overlay (picker-view scroll wheels) -->
+<view class="picker-overlay" hidden="{{!showDateOverlay}}" bindtap="onCancelDatePicker">
+  <view class="picker-overlay-box" catch:tap="noop">
+    <view class="picker-overlay-header">
+      <text class="picker-overlay-cancel" bindtap="onCancelDatePicker">取消</text>
+      <text class="picker-overlay-title">选择日期</text>
+      <text class="picker-overlay-confirm" bindtap="onConfirmDatePicker">确定</text>
+    </view>
+    <picker-view value="{{datePickerValue}}" bindchange="onPickerViewChange" indicator-style="height:50rpx;" style="width:100%;height:250rpx;">
+      <picker-view-column>
+        <view wx:for="{{dateYears}}" wx:key="*this" class="picker-view-item">{{item}}年</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{dateMonths}}" wx:key="*this" class="picker-view-item">{{item}}月</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view wx:for="{{dateDays}}" wx:key="*this" class="picker-view-item">{{item}}日</view>
+      </picker-view-column>
+    </picker-view>
+  </view>
+</view>

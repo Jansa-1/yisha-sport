@@ -1,0 +1,271 @@
+page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+/* Hero card */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 24rpx;
+  margin: 16rpx 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+
+.hero-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.hero-icon {
+  font-size: 60rpx;
+}
+.hero-icon-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.hero-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 40rpx;
+}
+
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+/* Exercise list */
+.exercise-list {
+  margin: 0 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  overflow: hidden;
+}
+
+.exercise-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 2rpx solid var(--border-color);
+}
+
+.exercise-row:last-child {
+  border-bottom: none;
+}
+
+.ex-seq {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.ex-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.ex-icon {
+  font-size: 32rpx;
+}
+
+.ex-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ex-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ex-desc {
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+.ex-params {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--green);
+  flex-shrink: 0;
+  text-align: right;
+  max-width: 180rpx;
+  word-break: break-all;
+}
+
+/* Checkbox (selectable mode) */
+.ex-check {
+  width: 44rpx; height: 44rpx; border-radius: 50%;
+  border: 3rpx solid var(--border-color);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24rpx; color: transparent; margin-right: 16rpx; flex-shrink: 0;
+}
+.check-done { background: var(--green); border-color: var(--green); color: #fff; }
+
+.exercise-row.checkable { padding-left: 24rpx; }
+.exercise-row.checkable.unchecked { opacity: 0.5; }
+
+/* Remove custom exercise */
+.ex-remove { font-size: 28rpx; color: var(--red); padding: 8rpx; flex-shrink: 0; }
+
+/* Add exercise bar */
+.add-ex-bar { padding: 16rpx 24rpx; }
+.add-ex-btn {
+  display: block; text-align: center; padding: 18rpx;
+  border: 2rpx dashed var(--blue); border-radius: 12rpx;
+  background: var(--blue-light);
+  color: var(--blue); font-size: 26rpx;
+}
+
+/* Inline add-exercise form (inside scroll-view, kept for plan-editor reference) */
+.add-ex-form {
+  display: flex; gap: 8rpx; margin: 0 24rpx 16rpx; align-items: center;
+}
+
+/* Fixed add-exercise form (outside scroll-view, stays above keyboard) */
+.add-ex-form-fixed {
+  display: flex; gap: 8rpx; margin: 0 24rpx 8rpx; align-items: center;
+}
+.ex-form-input {
+  height: 64rpx; border: 2rpx solid var(--border-color); border-radius: 10rpx;
+  padding: 0 12rpx; font-size: 26rpx; color: var(--text-primary);
+  box-sizing: border-box; text-align: center;
+}
+.ex-form-name { flex: 2; }
+.ex-form-sets { flex: 1; }
+.ex-form-reps { flex: 1; }
+.ex-form-weight { flex: 1.2; }
+.ex-form-confirm {
+  flex-shrink: 0; padding: 14rpx 20rpx; background: var(--green);
+  color: #fff; border-radius: 10rpx; font-size: 24rpx; font-weight: 500;
+}
+
+/* Bottom fixed area (form + delete + buttons) */
+.bottom-area {
+  flex-shrink: 0;
+}
+
+/* Bottom bar */
+.bottom-bar {
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: var(--bg-card);
+  border-top: 2rpx solid var(--border-color);
+}
+
+.start-btn {
+  width: 100%;
+  padding: 24rpx 0;
+  background: var(--green);
+  border-radius: 44rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+/* Two-button layout (selectable mode) */
+.bottom-two-btns {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.btn-save {
+  flex: 1;
+  padding: 24rpx 0;
+  border: 3rpx solid var(--green);
+  border-radius: 44rpx;
+  text-align: center;
+  color: var(--green);
+  font-size: 26rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-start {
+  flex: 2;
+  padding: 24rpx 0;
+  background: var(--green);
+  border-radius: 44rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Delete section (outside scroll-view) */
+.delete-section {
+  margin: 0 24rpx 8rpx;
+}
+
+.delete-plan-btn {
+  width: 100%;
+  padding: 24rpx 0;
+  text-align: center;
+  color: var(--text-hint);
+  font-size: 28rpx;
+}
+
+/* Empty */
+.empty-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-hint);
+  font-size: 28rpx;
+}

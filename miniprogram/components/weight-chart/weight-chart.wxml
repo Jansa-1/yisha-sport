@@ -1,0 +1,6 @@
+<view class="chart-container">
+  <canvas type="2d" id="weightCanvas" class="weight-canvas"></canvas>
+  <view wx:if="{{records.length === 0}}" class="chart-empty">
+    <text>暂无体重数据</text>
+  </view>
+</view>

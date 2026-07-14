@@ -1,0 +1,119 @@
+.bmi-gauge {
+  padding: 16rpx 24rpx 24rpx;
+}
+
+.bmi-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  gap: 12rpx;
+}
+
+.bmi-number {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.bmi-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.bmi-category-tag {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* Gauge track with pointer */
+.gauge-track-wrap {
+  position: relative;
+  margin-bottom: 4rpx;
+}
+
+.gauge-track {
+  position: relative;
+  height: 24rpx;
+  border-radius: 12rpx;
+  overflow: visible;  /* allow pointer to extend above track */
+  background: #E8E8E8;
+  /* clip zone edges to border-radius via wrapper */
+}
+
+.gauge-zone {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+/* Apply border-radius clipping to first/last zones */
+.gauge-zone:first-child {
+  border-radius: 12rpx 0 0 12rpx;
+}
+
+.gauge-zone:last-child {
+  border-radius: 0 12rpx 12rpx 0;
+}
+
+/* Pointer */
+.gauge-pointer {
+  position: absolute;
+  top: -10rpx;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-top: 14rpx solid #333;
+  z-index: 2;
+}
+
+.gauge-pointer-dot {
+  position: absolute;
+  top: -28rpx;
+  left: -10rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+
+/* Scale with numeric marks + current value */
+.gauge-scale {
+  position: relative;
+  height: 40rpx;
+  margin-top: 4rpx;
+}
+
+.scale-mark {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 18rpx;
+  color: var(--text-hint);
+  top: 0;
+}
+
+.scale-current {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 22rpx;
+  font-weight: 700;
+  top: 16rpx;
+  white-space: nowrap;
+}
+
+/* Category labels row */
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4rpx;
+}
+
+.gauge-label {
+  font-size: 20rpx;
+}

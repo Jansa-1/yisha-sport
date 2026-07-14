@@ -1,0 +1,37 @@
+<navigation-bar title="添加食物" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<view class="search-bar">
+  <text class="search-icon">🔍</text>
+  <input
+    class="search-input"
+    placeholder="搜索食物名称..."
+    value="{{searchKeyword}}"
+    bindinput="onSearchInput"
+  />
+  <text class="search-cancel" wx:if="{{searchKeyword}}" bindtap="onClearSearch">取消</text>
+</view>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="food-list">
+    <view class="food-item"
+      wx:for="{{filteredFoods}}"
+      wx:key="id"
+      data-food="{{item}}"
+      bindtap="onSelectFood">
+      <view class="food-main">
+        <text class="food-emoji">🍽️</text>
+        <view class="food-detail">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-portion">{{item.portion}}</text>
+        </view>
+      </view>
+      <view class="food-stats">
+        <text class="food-cal">{{item.calories}} kcal</text>
+        <text class="food-macros">P{{item.protein}} C{{item.carbs}} F{{item.fat}}</text>
+      </view>
+    </view>
+    <view wx:if="{{filteredFoods.length === 0}}" class="empty-hint">
+      <text>未找到相关食物</text>
+    </view>
+  </view>
+</scroll-view>

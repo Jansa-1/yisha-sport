@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets & environment
+.env
+*.env.local
+server/.env
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+*.sublime-*
+
+# WeChat Mini Program
+miniprogram_npm/
+*.wxapp
+project.private.config.json

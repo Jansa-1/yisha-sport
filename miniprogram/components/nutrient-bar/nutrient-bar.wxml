@@ -1,0 +1,21 @@
+<view class="nutrient-bar-wrap">
+  <view class="bar-track">
+    <view class="bar-segment bar-protein" style="width: {{proteinPct}}%;"></view>
+    <view class="bar-segment bar-carbs" style="width: {{carbsPct}}%;"></view>
+    <view class="bar-segment bar-fat" style="width: {{fatPct}}%;"></view>
+  </view>
+  <view class="legend" wx:if="{{showLegend}}">
+    <view class="legend-item">
+      <view class="legend-dot dot-protein"></view>
+      <text>蛋白质 {{protein}}g</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot dot-carbs"></view>
+      <text>碳水 {{carbs}}g</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot dot-fat"></view>
+      <text>脂肪 {{fat}}g</text>
+    </view>
+  </view>
+</view>

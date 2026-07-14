@@ -1,0 +1,98 @@
+/** global styles **/
+
+page {
+  --green: #07C160;
+  --green-light: #e8f8ef;
+  --orange: #FA9D3B;
+  --orange-light: #fef5eb;
+  --blue: #3B8EFA;
+  --blue-light: #ebf3fe;
+  --red: #EE5A5A;
+  --red-light: #fdeeee;
+  --yellow: #F5C542;
+  --text-primary: #1a1a1a;
+  --text-secondary: #888888;
+  --text-hint: #b0b0b0;
+  --bg-page: #f6f6f6;
+  --bg-card: #ffffff;
+  --border-color: #eeeeee;
+  --border-radius: 16rpx;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  box-sizing: border-box;
+}
+
+/** shared utility classes **/
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 24rpx 24rpx 16rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.tag-green {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.tag-orange {
+  background: var(--orange-light);
+  color: var(--orange);
+}
+
+.tag-blue {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.tag-red {
+  background: var(--red-light);
+  color: var(--red);
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-hint {
+  color: var(--text-hint);
+}

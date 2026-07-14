@@ -1,0 +1,7 @@
+{
+  "name": "recognizeFood",
+  "version": "1.0.0",
+  "description": "AI food recognition via DashScope qwen-vl-plus",
+  "main": "index.js",
+  "dependencies": {}
+}

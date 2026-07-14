@@ -1,0 +1,35 @@
+<view class="bmi-gauge">
+  <view class="bmi-value-row">
+    <text class="bmi-number">{{bmi}}</text>
+    <text class="bmi-label">BMI</text>
+    <view class="bmi-category-tag" style="background: {{categoryColor}}20; color: {{categoryColor}};">
+      {{categoryLabel}}
+    </view>
+  </view>
+
+  <!-- Color-bar gauge — zones and pointer share the SAME container -->
+  <view class="gauge-track-wrap">
+    <view class="gauge-track">
+      <view class="gauge-zone"
+        wx:for="{{zones}}"
+        wx:key="label"
+        style="left: {{item.left}}%; width: {{item.width}}%; background: {{item.color}};">
+      </view>
+      <!-- Pointer inside gauge-track — same width, same % coordinate space -->
+      <view class="gauge-pointer" style="left: {{pointerPct}}%; border-top-color: {{categoryColor}};">
+        <view class="gauge-pointer-dot" style="background: {{categoryColor}};"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Scale with numeric marks + current BMI ▼ indicator -->
+  <view class="gauge-scale">
+    <text class="scale-mark" wx:for="{{divisions}}" wx:key="value" style="left: {{item.pct}}%;">{{item.value}}</text>
+    <text class="scale-current" style="left: {{pointerPct}}%; color: {{categoryColor}};">▼ {{bmi}}</text>
+  </view>
+
+  <!-- Category labels -->
+  <view class="gauge-labels">
+    <text class="gauge-label" wx:for="{{zones}}" wx:key="label" style="color: {{item.color}};">{{item.label}} {{item.range}}</text>
+  </view>
+</view>

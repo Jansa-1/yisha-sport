@@ -1,0 +1,137 @@
+<navigation-bar title="系统推荐计划" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+
+  <!-- ===== Gender Selector ===== -->
+  <view class="card">
+    <text class="field-label">📋 为谁制定计划？</text>
+    <view class="gender-row">
+      <view class="gender-btn {{genderFilter === 'male' ? 'gender-active' : ''}}"
+        data-gender="male" bindtap="onGenderTap">
+        <text class="gender-icon">♂</text>
+        <text>男士</text>
+      </view>
+      <view class="gender-btn {{genderFilter === 'female' ? 'gender-active' : ''}}"
+        data-gender="female" bindtap="onGenderTap">
+        <text class="gender-icon">♀</text>
+        <text>女士</text>
+      </view>
+    </view>
+    <text class="gender-hint">默认根据您的个人档案推荐，可切换为他人制定计划</text>
+  </view>
+
+  <!-- ===== Level Filter ===== -->
+  <view class="card card-compact">
+    <text class="field-label">训练水平</text>
+    <view class="level-row">
+      <view
+        wx:for="{{levels}}" wx:key="key"
+        class="level-chip {{activeLevel === item.key ? 'level-active' : ''}}"
+        data-level="{{item.key}}" bindtap="onLevelTap">
+        <text wx:if="{{item.icon}}">{{item.icon}} </text>{{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== Objective Filter ===== -->
+  <view class="card card-compact">
+    <text class="field-label">训练目标</text>
+    <view class="pill-row">
+      <view
+        wx:for="{{objectives}}" wx:key="key"
+        class="pill {{objectiveFilter === item.key ? 'pill-active' : ''}}"
+        data-key="{{item.key}}" bindtap="onObjectiveTap">
+        <text wx:if="{{item.icon}}">{{item.icon}} </text>{{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== Results: Grouped by Level ===== -->
+  <view wx:if="{{hasResults}}">
+
+    <!-- Beginner -->
+    <block wx:if="{{beginnerPlans.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">🌱</text>
+        <text class="section-title">入门计划</text>
+        <text class="section-badge">{{beginnerPlans.length}}</text>
+      </view>
+      <view class="plan-card" wx:for="{{beginnerPlans}}" wx:key="id"
+        data-id="{{item.id}}" bindtap="onSelectPlan">
+        <view class="plan-icon-wrap">
+          <image wx:if="{{item.iconImage}}" class="plan-icon-img" src="{{item.iconImage}}" mode="aspectFill" />
+          <text wx:else class="plan-icon">{{item.icon}}</text>
+        </view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-desc">{{item.exercises.length}}个动作</text>
+          <view class="plan-tags">
+            <view class="tag tag-green">{{categoryLabels[item.category] || item.category}}</view>
+            <view class="tag tag-blue">{{difficultyLabels[item.difficulty] || item.difficulty}}</view>
+          </view>
+        </view>
+        <text class="select-arrow">›</text>
+      </view>
+    </block>
+
+    <!-- Intermediate -->
+    <block wx:if="{{intermediatePlans.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">🔥</text>
+        <text class="section-title">进阶计划</text>
+        <text class="section-badge">{{intermediatePlans.length}}</text>
+      </view>
+      <view class="plan-card" wx:for="{{intermediatePlans}}" wx:key="id"
+        data-id="{{item.id}}" bindtap="onSelectPlan">
+        <view class="plan-icon-wrap">
+          <image wx:if="{{item.iconImage}}" class="plan-icon-img" src="{{item.iconImage}}" mode="aspectFill" />
+          <text wx:else class="plan-icon">{{item.icon}}</text>
+        </view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-desc">{{item.exercises.length}}个动作</text>
+          <view class="plan-tags">
+            <view class="tag tag-green">{{categoryLabels[item.category] || item.category}}</view>
+            <view class="tag tag-blue">{{difficultyLabels[item.difficulty] || item.difficulty}}</view>
+          </view>
+        </view>
+        <text class="select-arrow">›</text>
+      </view>
+    </block>
+
+    <!-- Advanced -->
+    <block wx:if="{{advancedPlans.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">💎</text>
+        <text class="section-title">提升计划</text>
+        <text class="section-badge">{{advancedPlans.length}}</text>
+      </view>
+      <view class="plan-card" wx:for="{{advancedPlans}}" wx:key="id"
+        data-id="{{item.id}}" bindtap="onSelectPlan">
+        <view class="plan-icon-wrap">
+          <image wx:if="{{item.iconImage}}" class="plan-icon-img" src="{{item.iconImage}}" mode="aspectFill" />
+          <text wx:else class="plan-icon">{{item.icon}}</text>
+        </view>
+        <view class="plan-info">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-desc">{{item.exercises.length}}个动作</text>
+          <view class="plan-tags">
+            <view class="tag tag-green">{{categoryLabels[item.category] || item.category}}</view>
+            <view class="tag tag-blue">{{difficultyLabels[item.difficulty] || item.difficulty}}</view>
+          </view>
+        </view>
+        <text class="select-arrow">›</text>
+      </view>
+    </block>
+
+  </view>
+
+  <!-- ===== Empty State ===== -->
+  <view wx:else class="empty-state">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-title">没有匹配的计划</text>
+    <text class="empty-desc">试试调整筛选条件，或查看其他级别的计划</text>
+  </view>
+
+  <view style="height: 40rpx;"></view>
+</scroll-view>

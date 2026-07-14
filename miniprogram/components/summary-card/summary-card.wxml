@@ -1,0 +1,10 @@
+<view class="summary-card">
+  <text class="sc-icon">{{icon}}</text>
+  <view class="sc-info">
+    <view class="sc-value-row">
+      <text class="sc-value" style="color: {{color}};">{{value}}</text>
+      <text class="sc-unit">{{unit}}</text>
+    </view>
+    <text class="sc-label">{{label}}</text>
+  </view>
+</view>

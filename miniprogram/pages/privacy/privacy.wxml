@@ -1,0 +1,21 @@
+<view class="privacy-page">
+  <view class="privacy-title">隐私保护指引</view>
+  <view class="privacy-section">
+    <text>本小程序严格保护您的个人信息。</text>
+  </view>
+  <view class="privacy-section">
+    <text class="privacy-heading">收集的信息</text>
+    <text>您主动填写的健康数据（身高、体重、体脂等）、运动记录、饮食记录、微信头像昵称。</text>
+  </view>
+  <view class="privacy-section">
+    <text class="privacy-heading">存储方式</text>
+    <text>数据优先存储于设备本地，登录后通过微信云开发加密同步至您的个人云端空间。</text>
+  </view>
+  <view class="privacy-section">
+    <text class="privacy-heading">AI识别</text>
+    <text>拍照识食功能仅传输食物图片至阿里云API，不含个人身份信息。</text>
+  </view>
+  <view class="privacy-section">
+    <text>数据不会与第三方共享或用于商业目的。</text>
+  </view>
+</view>

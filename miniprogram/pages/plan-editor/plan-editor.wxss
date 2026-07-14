@@ -1,0 +1,234 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+}
+
+.scrollarea { flex: 1; overflow-y: hidden; }
+
+.card {
+  margin: 16rpx 24rpx;
+  padding: 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+
+.name-card {
+  margin-top: 16rpx;
+  padding: 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 2rpx solid var(--border-color);
+}
+
+.field-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.name-input {
+  width: 100%;
+  height: 72rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 30rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.pill-row { display: flex; gap: 16rpx; flex-wrap: wrap; }
+
+.pill {
+  padding: 14rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border: 2rpx solid var(--border-color);
+}
+
+.pill-active { color: #fff; background: var(--green); border-color: var(--green); }
+
+/* Inline add-exercise form */
+.add-ex-form {
+  display: flex;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+  align-items: center;
+}
+
+.ex-form-input {
+  height: 64rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 10rpx;
+  padding: 0 12rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.ex-form-name { flex: 2; }
+.ex-form-sets { flex: 1; }
+.ex-form-reps { flex: 1; }
+.ex-form-weight { flex: 1.2; }
+
+.ex-form-add-btn {
+  flex-shrink: 0;
+  padding: 14rpx 20rpx;
+  background: var(--green);
+  color: #fff;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.ex-form-cancel-btn {
+  flex-shrink: 0;
+  padding: 14rpx 16rpx;
+  color: var(--text-hint);
+  font-size: 24rpx;
+}
+
+/* Exercise list */
+.ex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.ex-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  background: var(--bg-page);
+  border-radius: 12rpx;
+}
+
+.ex-index {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: var(--border-color);
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ex-name { flex: 1; font-size: 28rpx; color: var(--text-primary); }
+
+.ex-params { font-size: 24rpx; color: var(--green); flex-shrink: 0; }
+
+.ex-remove { font-size: 28rpx; color: var(--red); padding: 8rpx; flex-shrink: 0; }
+
+/* Drag handle */
+.ex-drag-handle {
+  width: 36rpx; height: 40rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28rpx; color: var(--text-hint);
+  flex-shrink: 0;
+}
+
+/* Exercise editing highlight */
+.ex-editing {
+  background: #e8f0fe;
+  border: 2rpx solid var(--blue);
+}
+
+/* Exercise dragging */
+.ex-dragging {
+  background: #e8f5e9;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.12);
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+.save-wrap { padding: 24rpx; }
+
+.save-btn {
+  width: 100%;
+  padding: 24rpx 0;
+  background: var(--green);
+  border-radius: 44rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.empty-hint {
+  padding: 48rpx 0;
+  text-align: center;
+  color: var(--text-hint);
+  font-size: 26rpx;
+}
+
+/* ---- Icon Picker ---- */
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.icon-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 152rpx;
+  height: 120rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 16rpx;
+  background: var(--bg-page);
+  gap: 6rpx;
+  box-sizing: border-box;
+}
+
+.icon-selected {
+  border-color: var(--green);
+  background: #e8f5e9;
+}
+
+.icon-emoji {
+  font-size: 36rpx;
+}
+
+.icon-label {
+  font-size: 20rpx;
+  color: var(--text-hint);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.upload-btn {
+  padding: 14rpx 24rpx;
+  border: 2rpx solid var(--border-color);
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.upload-preview {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--border-color);
+}
